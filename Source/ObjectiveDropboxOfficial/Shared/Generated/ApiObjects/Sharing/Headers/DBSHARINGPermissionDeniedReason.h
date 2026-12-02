@@ -77,6 +77,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBSHARINGPermissionDeniedReasonTag) {
   /// (no description).
   DBSHARINGPermissionDeniedReasonInsufficientPlan,
 
+  /// Folder contains another shared folder.
+  DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder,
+
   /// (no description).
   DBSHARINGPermissionDeniedReasonOther,
 
@@ -240,6 +243,16 @@ typedef NS_CLOSED_ENUM(NSInteger, DBSHARINGPermissionDeniedReasonTag) {
 - (instancetype)initWithInsufficientPlan:(DBSHARINGInsufficientPlan *)insufficientPlan;
 
 ///
+/// Initializes union class with tag state of "folder_contains_shared_folder".
+///
+/// Description of the "folder_contains_shared_folder" tag state: Folder
+/// contains another shared folder.
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithFolderContainsSharedFolder;
+
+///
 /// Initializes union class with tag state of "other".
 ///
 /// @return An initialized instance.
@@ -377,6 +390,15 @@ typedef NS_CLOSED_ENUM(NSInteger, DBSHARINGPermissionDeniedReasonTag) {
 /// @return Whether the union's current tag state has value "insufficient_plan".
 ///
 - (BOOL)isInsufficientPlan;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "folder_contains_shared_folder".
+///
+/// @return Whether the union's current tag state has value
+/// "folder_contains_shared_folder".
+///
+- (BOOL)isFolderContainsSharedFolder;
 
 ///
 /// Retrieves whether the union's current tag state has value "other".

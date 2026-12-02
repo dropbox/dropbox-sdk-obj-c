@@ -41,6 +41,12 @@ typedef NS_CLOSED_ENUM(NSInteger, DBSHARINGUnshareFolderErrorTag) {
   /// This shared folder has too many files to be unshared.
   DBSHARINGUnshareFolderErrorTooManyFiles,
 
+  /// This shared folder is inside another shared folder
+  DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder,
+
+  /// This shared folder contains another shared folder.
+  DBSHARINGUnshareFolderErrorFolderContainsSharedFolder,
+
   /// (no description).
   DBSHARINGUnshareFolderErrorOther,
 
@@ -95,6 +101,26 @@ typedef NS_CLOSED_ENUM(NSInteger, DBSHARINGUnshareFolderErrorTag) {
 - (instancetype)initWithTooManyFiles;
 
 ///
+/// Initializes union class with tag state of "folder_is_inside_shared_folder".
+///
+/// Description of the "folder_is_inside_shared_folder" tag state: This shared
+/// folder is inside another shared folder
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithFolderIsInsideSharedFolder;
+
+///
+/// Initializes union class with tag state of "folder_contains_shared_folder".
+///
+/// Description of the "folder_contains_shared_folder" tag state: This shared
+/// folder contains another shared folder.
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithFolderContainsSharedFolder;
+
+///
 /// Initializes union class with tag state of "other".
 ///
 /// @return An initialized instance.
@@ -135,6 +161,24 @@ typedef NS_CLOSED_ENUM(NSInteger, DBSHARINGUnshareFolderErrorTag) {
 /// @return Whether the union's current tag state has value "too_many_files".
 ///
 - (BOOL)isTooManyFiles;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "folder_is_inside_shared_folder".
+///
+/// @return Whether the union's current tag state has value
+/// "folder_is_inside_shared_folder".
+///
+- (BOOL)isFolderIsInsideSharedFolder;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "folder_contains_shared_folder".
+///
+/// @return Whether the union's current tag state has value
+/// "folder_contains_shared_folder".
+///
+- (BOOL)isFolderContainsSharedFolder;
 
 ///
 /// Retrieves whether the union's current tag state has value "other".

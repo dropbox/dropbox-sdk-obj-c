@@ -20103,6 +20103,14 @@
   return self;
 }
 
+- (instancetype)initWithFolderContainsSharedFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -20184,6 +20192,10 @@
   return _tag == DBSHARINGPermissionDeniedReasonInsufficientPlan;
 }
 
+- (BOOL)isFolderContainsSharedFolder {
+  return _tag == DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder;
+}
+
 - (BOOL)isOther {
   return _tag == DBSHARINGPermissionDeniedReasonOther;
 }
@@ -20220,6 +20232,8 @@
     return @"DBSHARINGPermissionDeniedReasonRestrictedByParentFolder";
   case DBSHARINGPermissionDeniedReasonInsufficientPlan:
     return @"DBSHARINGPermissionDeniedReasonInsufficientPlan";
+  case DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder:
+    return @"DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder";
   case DBSHARINGPermissionDeniedReasonOther:
     return @"DBSHARINGPermissionDeniedReasonOther";
   }
@@ -20303,6 +20317,9 @@
   case DBSHARINGPermissionDeniedReasonInsufficientPlan:
     result = prime * result + [self.insufficientPlan hash];
     break;
+  case DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBSHARINGPermissionDeniedReasonOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -20361,6 +20378,8 @@
     return [[self tagName] isEqual:[aPermissionDeniedReason tagName]];
   case DBSHARINGPermissionDeniedReasonInsufficientPlan:
     return [self.insufficientPlan isEqual:aPermissionDeniedReason.insufficientPlan];
+  case DBSHARINGPermissionDeniedReasonFolderContainsSharedFolder:
+    return [[self tagName] isEqual:[aPermissionDeniedReason tagName]];
   case DBSHARINGPermissionDeniedReasonOther:
     return [[self tagName] isEqual:[aPermissionDeniedReason tagName]];
   }
@@ -20407,6 +20426,8 @@
   } else if ([valueObj isInsufficientPlan]) {
     [jsonDict addEntriesFromDictionary:[DBSHARINGInsufficientPlanSerializer serialize:valueObj.insufficientPlan]];
     jsonDict[@".tag"] = @"insufficient_plan";
+  } else if ([valueObj isFolderContainsSharedFolder]) {
+    jsonDict[@".tag"] = @"folder_contains_shared_folder";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -20450,6 +20471,8 @@
   } else if ([tag isEqualToString:@"insufficient_plan"]) {
     DBSHARINGInsufficientPlan *insufficientPlan = [DBSHARINGInsufficientPlanSerializer deserialize:valueDict];
     return [[DBSHARINGPermissionDeniedReason alloc] initWithInsufficientPlan:insufficientPlan];
+  } else if ([tag isEqualToString:@"folder_contains_shared_folder"]) {
+    return [[DBSHARINGPermissionDeniedReason alloc] initWithFolderContainsSharedFolder];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGPermissionDeniedReason alloc] initWithOther];
   } else {
@@ -32074,6 +32097,22 @@
   return self;
 }
 
+- (instancetype)initWithFolderIsInsideSharedFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder;
+  }
+  return self;
+}
+
+- (instancetype)initWithFolderContainsSharedFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBSHARINGUnshareFolderErrorFolderContainsSharedFolder;
+  }
+  return self;
+}
+
 - (instancetype)initWithOther {
   self = [super init];
   if (self) {
@@ -32110,6 +32149,14 @@
   return _tag == DBSHARINGUnshareFolderErrorTooManyFiles;
 }
 
+- (BOOL)isFolderIsInsideSharedFolder {
+  return _tag == DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder;
+}
+
+- (BOOL)isFolderContainsSharedFolder {
+  return _tag == DBSHARINGUnshareFolderErrorFolderContainsSharedFolder;
+}
+
 - (BOOL)isOther {
   return _tag == DBSHARINGUnshareFolderErrorOther;
 }
@@ -32124,6 +32171,10 @@
     return @"DBSHARINGUnshareFolderErrorNoPermission";
   case DBSHARINGUnshareFolderErrorTooManyFiles:
     return @"DBSHARINGUnshareFolderErrorTooManyFiles";
+  case DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder:
+    return @"DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder";
+  case DBSHARINGUnshareFolderErrorFolderContainsSharedFolder:
+    return @"DBSHARINGUnshareFolderErrorFolderContainsSharedFolder";
   case DBSHARINGUnshareFolderErrorOther:
     return @"DBSHARINGUnshareFolderErrorOther";
   }
@@ -32174,6 +32225,12 @@
   case DBSHARINGUnshareFolderErrorTooManyFiles:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBSHARINGUnshareFolderErrorFolderContainsSharedFolder:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBSHARINGUnshareFolderErrorOther:
     result = prime * result + [[self tagName] hash];
     break;
@@ -32210,6 +32267,10 @@
     return [[self tagName] isEqual:[anUnshareFolderError tagName]];
   case DBSHARINGUnshareFolderErrorTooManyFiles:
     return [[self tagName] isEqual:[anUnshareFolderError tagName]];
+  case DBSHARINGUnshareFolderErrorFolderIsInsideSharedFolder:
+    return [[self tagName] isEqual:[anUnshareFolderError tagName]];
+  case DBSHARINGUnshareFolderErrorFolderContainsSharedFolder:
+    return [[self tagName] isEqual:[anUnshareFolderError tagName]];
   case DBSHARINGUnshareFolderErrorOther:
     return [[self tagName] isEqual:[anUnshareFolderError tagName]];
   }
@@ -32235,6 +32296,10 @@
     jsonDict[@".tag"] = @"no_permission";
   } else if ([valueObj isTooManyFiles]) {
     jsonDict[@".tag"] = @"too_many_files";
+  } else if ([valueObj isFolderIsInsideSharedFolder]) {
+    jsonDict[@".tag"] = @"folder_is_inside_shared_folder";
+  } else if ([valueObj isFolderContainsSharedFolder]) {
+    jsonDict[@".tag"] = @"folder_contains_shared_folder";
   } else if ([valueObj isOther]) {
     jsonDict[@".tag"] = @"other";
   } else {
@@ -32257,6 +32322,10 @@
     return [[DBSHARINGUnshareFolderError alloc] initWithNoPermission];
   } else if ([tag isEqualToString:@"too_many_files"]) {
     return [[DBSHARINGUnshareFolderError alloc] initWithTooManyFiles];
+  } else if ([tag isEqualToString:@"folder_is_inside_shared_folder"]) {
+    return [[DBSHARINGUnshareFolderError alloc] initWithFolderIsInsideSharedFolder];
+  } else if ([tag isEqualToString:@"folder_contains_shared_folder"]) {
+    return [[DBSHARINGUnshareFolderError alloc] initWithFolderContainsSharedFolder];
   } else if ([tag isEqualToString:@"other"]) {
     return [[DBSHARINGUnshareFolderError alloc] initWithOther];
   } else {
