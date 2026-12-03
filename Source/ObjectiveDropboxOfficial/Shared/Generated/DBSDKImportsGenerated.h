@@ -1984,6 +1984,8 @@
 #import "DBTEAMLOGResellerSupportSessionEndType.h"
 #import "DBTEAMLOGResellerSupportSessionStartDetails.h"
 #import "DBTEAMLOGResellerSupportSessionStartType.h"
+#import "DBTEAMLOGRetrieveFrozenFileDetails.h"
+#import "DBTEAMLOGRetrieveFrozenFileType.h"
 #import "DBTEAMLOGRewindFolderDetails.h"
 #import "DBTEAMLOGRewindFolderType.h"
 #import "DBTEAMLOGRewindPolicy.h"

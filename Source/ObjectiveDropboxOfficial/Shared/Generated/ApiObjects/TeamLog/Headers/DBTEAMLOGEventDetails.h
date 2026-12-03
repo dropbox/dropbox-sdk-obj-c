@@ -417,6 +417,7 @@
 @class DBTEAMLOGResellerSupportChangePolicyDetails;
 @class DBTEAMLOGResellerSupportSessionEndDetails;
 @class DBTEAMLOGResellerSupportSessionStartDetails;
+@class DBTEAMLOGRetrieveFrozenFileDetails;
 @class DBTEAMLOGRewindFolderDetails;
 @class DBTEAMLOGRewindPolicyChangedDetails;
 @class DBTEAMLOGRiscSecurityEventDetails;
@@ -2089,6 +2090,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 
   /// (no description).
   DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails,
+
+  /// (no description).
+  DBTEAMLOGEventDetailsRetrieveFrozenFileDetails,
 
   /// (no description).
   DBTEAMLOGEventDetailsTeamFolderChangeStatusDetails,
@@ -4767,6 +4771,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// (no description). @note Ensure the `isSsoRemoveLogoutUrlDetails` method
 /// returns true before accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGSsoRemoveLogoutUrlDetails *ssoRemoveLogoutUrlDetails;
+
+/// (no description). @note Ensure the `isRetrieveFrozenFileDetails` method
+/// returns true before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGRetrieveFrozenFileDetails *retrieveFrozenFileDetails;
 
 /// (no description). @note Ensure the `isTeamFolderChangeStatusDetails` method
 /// returns true before accessing, otherwise a runtime exception will be raised.
@@ -10474,6 +10482,15 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithSsoRemoveLogoutUrlDetails:(DBTEAMLOGSsoRemoveLogoutUrlDetails *)ssoRemoveLogoutUrlDetails;
+
+///
+/// Initializes union class with tag state of "retrieve_frozen_file_details".
+///
+/// @param retrieveFrozenFileDetails (no description).
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithRetrieveFrozenFileDetails:(DBTEAMLOGRetrieveFrozenFileDetails *)retrieveFrozenFileDetails;
 
 ///
 /// Initializes union class with tag state of
@@ -18432,6 +18449,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// "sso_remove_logout_url_details".
 ///
 - (BOOL)isSsoRemoveLogoutUrlDetails;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "retrieve_frozen_file_details".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `retrieveFrozenFileDetails` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "retrieve_frozen_file_details".
+///
+- (BOOL)isRetrieveFrozenFileDetails;
 
 ///
 /// Retrieves whether the union's current tag state has value
