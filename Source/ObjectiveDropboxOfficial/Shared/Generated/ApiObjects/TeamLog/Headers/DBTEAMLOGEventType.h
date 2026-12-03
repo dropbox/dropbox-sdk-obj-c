@@ -416,6 +416,7 @@
 @class DBTEAMLOGResellerSupportChangePolicyType;
 @class DBTEAMLOGResellerSupportSessionEndType;
 @class DBTEAMLOGResellerSupportSessionStartType;
+@class DBTEAMLOGRetrieveFrozenFileType;
 @class DBTEAMLOGRewindFolderType;
 @class DBTEAMLOGRewindPolicyChangedType;
 @class DBTEAMLOGRiscSecurityEventType;
@@ -2132,6 +2133,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (sso) Removed sign-out URL for SSO
   DBTEAMLOGEventTypeSsoRemoveLogoutUrl,
+
+  /// (team_folders) Retrieved file from frozen folder
+  DBTEAMLOGEventTypeRetrieveFrozenFile,
 
   /// (team_folders) Changed archival status of team folder
   DBTEAMLOGEventTypeTeamFolderChangeStatus,
@@ -5024,6 +5028,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// method returns true before accessing, otherwise a runtime exception will be
 /// raised.
 @property (nonatomic, readonly) DBTEAMLOGSsoRemoveLogoutUrlType *ssoRemoveLogoutUrl;
+
+/// (team_folders) Retrieved file from frozen folder @note Ensure the
+/// `isRetrieveFrozenFile` method returns true before accessing, otherwise a
+/// runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGRetrieveFrozenFileType *retrieveFrozenFile;
 
 /// (team_folders) Changed archival status of team folder @note Ensure the
 /// `isTeamFolderChangeStatus` method returns true before accessing, otherwise a
@@ -12106,6 +12115,18 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithSsoRemoveLogoutUrl:(DBTEAMLOGSsoRemoveLogoutUrlType *)ssoRemoveLogoutUrl;
+
+///
+/// Initializes union class with tag state of "retrieve_frozen_file".
+///
+/// Description of the "retrieve_frozen_file" tag state: (team_folders)
+/// Retrieved file from frozen folder
+///
+/// @param retrieveFrozenFile (team_folders) Retrieved file from frozen folder
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithRetrieveFrozenFile:(DBTEAMLOGRetrieveFrozenFileType *)retrieveFrozenFile;
 
 ///
 /// Initializes union class with tag state of "team_folder_change_status".
@@ -20443,6 +20464,18 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "sso_remove_logout_url".
 ///
 - (BOOL)isSsoRemoveLogoutUrl;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "retrieve_frozen_file".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `retrieveFrozenFile` property, otherwise a runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "retrieve_frozen_file".
+///
+- (BOOL)isRetrieveFrozenFile;
 
 ///
 /// Retrieves whether the union's current tag state has value
