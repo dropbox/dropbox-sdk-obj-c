@@ -400,6 +400,9 @@
 @class DBTEAMLOGProtectPolicyScheduledType;
 @class DBTEAMLOGProtectPolicyUpdatedType;
 @class DBTEAMLOGProtectReportViewType;
+@class DBTEAMLOGProtectTrustedCollaboratorsListCreatedType;
+@class DBTEAMLOGProtectTrustedCollaboratorsListDeletedType;
+@class DBTEAMLOGProtectTrustedCollaboratorsListModifiedType;
 @class DBTEAMLOGRansomwareAlertCreateReportFailedType;
 @class DBTEAMLOGRansomwareAlertCreateReportType;
 @class DBTEAMLOGRansomwareRestoreProcessCompletedType;
@@ -1578,6 +1581,15 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (protect) Viewed a Dropbox Protect report
   DBTEAMLOGEventTypeProtectReportView,
+
+  /// (protect) Created a Dropbox Protect trusted collaborators list
+  DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated,
+
+  /// (protect) Deleted a Dropbox Protect trusted collaborators list
+  DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted,
+
+  /// (protect) Modified a Dropbox Protect trusted collaborators list
+  DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified,
 
   /// (reports) Created Classification report
   DBTEAMLOGEventTypeClassificationCreateReport,
@@ -4152,6 +4164,24 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isProtectReportView` method returns true before accessing, otherwise a
 /// runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGProtectReportViewType *protectReportView;
+
+/// (protect) Created a Dropbox Protect trusted collaborators list @note Ensure
+/// the `isProtectTrustedCollaboratorsListCreated` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *protectTrustedCollaboratorsListCreated;
+
+/// (protect) Deleted a Dropbox Protect trusted collaborators list @note Ensure
+/// the `isProtectTrustedCollaboratorsListDeleted` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *protectTrustedCollaboratorsListDeleted;
+
+/// (protect) Modified a Dropbox Protect trusted collaborators list @note Ensure
+/// the `isProtectTrustedCollaboratorsListModified` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *protectTrustedCollaboratorsListModified;
 
 /// (reports) Created Classification report @note Ensure the
 /// `isClassificationCreateReport` method returns true before accessing,
@@ -9782,6 +9812,51 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithProtectReportView:(DBTEAMLOGProtectReportViewType *)protectReportView;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_created".
+///
+/// Description of the "protect_trusted_collaborators_list_created" tag state:
+/// (protect) Created a Dropbox Protect trusted collaborators list
+///
+/// @param protectTrustedCollaboratorsListCreated (protect) Created a Dropbox
+/// Protect trusted collaborators list
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListCreated:
+    (DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *)protectTrustedCollaboratorsListCreated;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_deleted".
+///
+/// Description of the "protect_trusted_collaborators_list_deleted" tag state:
+/// (protect) Deleted a Dropbox Protect trusted collaborators list
+///
+/// @param protectTrustedCollaboratorsListDeleted (protect) Deleted a Dropbox
+/// Protect trusted collaborators list
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListDeleted:
+    (DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *)protectTrustedCollaboratorsListDeleted;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_modified".
+///
+/// Description of the "protect_trusted_collaborators_list_modified" tag state:
+/// (protect) Modified a Dropbox Protect trusted collaborators list
+///
+/// @param protectTrustedCollaboratorsListModified (protect) Modified a Dropbox
+/// Protect trusted collaborators list
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListModified:
+    (DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *)protectTrustedCollaboratorsListModified;
 
 ///
 /// Initializes union class with tag state of "classification_create_report".
@@ -18264,6 +18339,45 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "protect_report_view".
 ///
 - (BOOL)isProtectReportView;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_created".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectTrustedCollaboratorsListCreated` property, otherwise a runtime
+/// exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_created".
+///
+- (BOOL)isProtectTrustedCollaboratorsListCreated;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_deleted".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectTrustedCollaboratorsListDeleted` property, otherwise a runtime
+/// exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_deleted".
+///
+- (BOOL)isProtectTrustedCollaboratorsListDeleted;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_modified".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectTrustedCollaboratorsListModified` property, otherwise a runtime
+/// exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_modified".
+///
+- (BOOL)isProtectTrustedCollaboratorsListModified;
 
 ///
 /// Retrieves whether the union's current tag state has value

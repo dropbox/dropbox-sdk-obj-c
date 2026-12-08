@@ -935,6 +935,15 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeArgTag) {
   /// (protect) Viewed a Dropbox Protect report
   DBTEAMLOGEventTypeArgProtectReportView,
 
+  /// (protect) Created a Dropbox Protect trusted collaborators list
+  DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated,
+
+  /// (protect) Deleted a Dropbox Protect trusted collaborators list
+  DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted,
+
+  /// (protect) Modified a Dropbox Protect trusted collaborators list
+  DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified,
+
   /// (reports) Created Classification report
   DBTEAMLOGEventTypeArgClassificationCreateReport,
 
@@ -5071,6 +5080,39 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeArgTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithProtectReportView;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_created".
+///
+/// Description of the "protect_trusted_collaborators_list_created" tag state:
+/// (protect) Created a Dropbox Protect trusted collaborators list
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListCreated;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_deleted".
+///
+/// Description of the "protect_trusted_collaborators_list_deleted" tag state:
+/// (protect) Deleted a Dropbox Protect trusted collaborators list
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListDeleted;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_modified".
+///
+/// Description of the "protect_trusted_collaborators_list_modified" tag state:
+/// (protect) Modified a Dropbox Protect trusted collaborators list
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListModified;
 
 ///
 /// Initializes union class with tag state of "classification_create_report".
@@ -11325,6 +11367,33 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeArgTag) {
 /// "protect_report_view".
 ///
 - (BOOL)isProtectReportView;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_created".
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_created".
+///
+- (BOOL)isProtectTrustedCollaboratorsListCreated;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_deleted".
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_deleted".
+///
+- (BOOL)isProtectTrustedCollaboratorsListDeleted;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_modified".
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_modified".
+///
+- (BOOL)isProtectTrustedCollaboratorsListModified;
 
 ///
 /// Retrieves whether the union's current tag state has value

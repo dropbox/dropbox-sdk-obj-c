@@ -401,6 +401,9 @@
 @class DBTEAMLOGProtectPolicyScheduledDetails;
 @class DBTEAMLOGProtectPolicyUpdatedDetails;
 @class DBTEAMLOGProtectReportViewDetails;
+@class DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails;
+@class DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails;
+@class DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails;
 @class DBTEAMLOGRansomwareAlertCreateReportDetails;
 @class DBTEAMLOGRansomwareAlertCreateReportFailedDetails;
 @class DBTEAMLOGRansomwareRestoreProcessCompletedDetails;
@@ -1562,6 +1565,15 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 
   /// (no description).
   DBTEAMLOGEventDetailsProtectReportViewDetails,
+
+  /// (no description).
+  DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails,
+
+  /// (no description).
+  DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails,
+
+  /// (no description).
+  DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails,
 
   /// (no description).
   DBTEAMLOGEventDetailsClassificationCreateReportDetails,
@@ -3962,6 +3974,24 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// (no description). @note Ensure the `isProtectReportViewDetails` method
 /// returns true before accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGProtectReportViewDetails *protectReportViewDetails;
+
+/// (no description). @note Ensure the
+/// `isProtectTrustedCollaboratorsListCreatedDetails` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *protectTrustedCollaboratorsListCreatedDetails;
+
+/// (no description). @note Ensure the
+/// `isProtectTrustedCollaboratorsListDeletedDetails` method returns true before
+/// accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *protectTrustedCollaboratorsListDeletedDetails;
+
+/// (no description). @note Ensure the
+/// `isProtectTrustedCollaboratorsListModifiedDetails` method returns true
+/// before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly)
+    DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *protectTrustedCollaboratorsListModifiedDetails;
 
 /// (no description). @note Ensure the `isClassificationCreateReportDetails`
 /// method returns true before accessing, otherwise a runtime exception will be
@@ -8679,6 +8709,39 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithProtectReportViewDetails:(DBTEAMLOGProtectReportViewDetails *)protectReportViewDetails;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_created_details".
+///
+/// @param protectTrustedCollaboratorsListCreatedDetails (no description).
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListCreatedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *)protectTrustedCollaboratorsListCreatedDetails;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_deleted_details".
+///
+/// @param protectTrustedCollaboratorsListDeletedDetails (no description).
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListDeletedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *)protectTrustedCollaboratorsListDeletedDetails;
+
+///
+/// Initializes union class with tag state of
+/// "protect_trusted_collaborators_list_modified_details".
+///
+/// @param protectTrustedCollaboratorsListModifiedDetails (no description).
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithProtectTrustedCollaboratorsListModifiedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *)protectTrustedCollaboratorsListModifiedDetails;
 
 ///
 /// Initializes union class with tag state of
@@ -16167,6 +16230,45 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// "protect_report_view_details".
 ///
 - (BOOL)isProtectReportViewDetails;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_created_details".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectTrustedCollaboratorsListCreatedDetails` property, otherwise a
+/// runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_created_details".
+///
+- (BOOL)isProtectTrustedCollaboratorsListCreatedDetails;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_deleted_details".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectTrustedCollaboratorsListDeletedDetails` property, otherwise a
+/// runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_deleted_details".
+///
+- (BOOL)isProtectTrustedCollaboratorsListDeletedDetails;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_modified_details".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `protectTrustedCollaboratorsListModifiedDetails` property, otherwise a
+/// runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "protect_trusted_collaborators_list_modified_details".
+///
+- (BOOL)isProtectTrustedCollaboratorsListModifiedDetails;
 
 ///
 /// Retrieves whether the union's current tag state has value
