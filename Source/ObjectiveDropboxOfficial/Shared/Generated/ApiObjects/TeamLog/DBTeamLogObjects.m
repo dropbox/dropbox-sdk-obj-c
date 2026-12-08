@@ -42611,6 +42611,7 @@
 #import "DBTEAMLOGFolderOverviewDescriptionChangedDetails.h"
 #import "DBTEAMLOGFolderOverviewItemPinnedDetails.h"
 #import "DBTEAMLOGFolderOverviewItemUnpinnedDetails.h"
+#import "DBTEAMLOGFreezeTeamFolderDetails.h"
 #import "DBTEAMLOGGoogleSsoChangePolicyDetails.h"
 #import "DBTEAMLOGGovernancePolicyAddFolderFailedDetails.h"
 #import "DBTEAMLOGGovernancePolicyAddFoldersDetails.h"
@@ -43542,6 +43543,7 @@
 @synthesize ssoRemoveCertDetails = _ssoRemoveCertDetails;
 @synthesize ssoRemoveLoginUrlDetails = _ssoRemoveLoginUrlDetails;
 @synthesize ssoRemoveLogoutUrlDetails = _ssoRemoveLogoutUrlDetails;
+@synthesize freezeTeamFolderDetails = _freezeTeamFolderDetails;
 @synthesize retrieveFrozenFileDetails = _retrieveFrozenFileDetails;
 @synthesize teamFolderChangeStatusDetails = _teamFolderChangeStatusDetails;
 @synthesize teamFolderCreateDetails = _teamFolderCreateDetails;
@@ -48312,6 +48314,15 @@
   if (self) {
     _tag = DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails;
     _ssoRemoveLogoutUrlDetails = ssoRemoveLogoutUrlDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithFreezeTeamFolderDetails:(DBTEAMLOGFreezeTeamFolderDetails *)freezeTeamFolderDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsFreezeTeamFolderDetails;
+    _freezeTeamFolderDetails = freezeTeamFolderDetails;
   }
   return self;
 }
@@ -54340,6 +54351,15 @@
   return _ssoRemoveLogoutUrlDetails;
 }
 
+- (DBTEAMLOGFreezeTeamFolderDetails *)freezeTeamFolderDetails {
+  if (![self isFreezeTeamFolderDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsFreezeTeamFolderDetails, but was %@.", [self tagName]];
+  }
+  return _freezeTeamFolderDetails;
+}
+
 - (DBTEAMLOGRetrieveFrozenFileDetails *)retrieveFrozenFileDetails {
   if (![self isRetrieveFrozenFileDetails]) {
     [NSException
@@ -57862,6 +57882,10 @@
   return _tag == DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails;
 }
 
+- (BOOL)isFreezeTeamFolderDetails {
+  return _tag == DBTEAMLOGEventDetailsFreezeTeamFolderDetails;
+}
+
 - (BOOL)isRetrieveFrozenFileDetails {
   return _tag == DBTEAMLOGEventDetailsRetrieveFrozenFileDetails;
 }
@@ -59510,6 +59534,8 @@
     return @"DBTEAMLOGEventDetailsSsoRemoveLoginUrlDetails";
   case DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails:
     return @"DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails";
+  case DBTEAMLOGEventDetailsFreezeTeamFolderDetails:
+    return @"DBTEAMLOGEventDetailsFreezeTeamFolderDetails";
   case DBTEAMLOGEventDetailsRetrieveFrozenFileDetails:
     return @"DBTEAMLOGEventDetailsRetrieveFrozenFileDetails";
   case DBTEAMLOGEventDetailsTeamFolderChangeStatusDetails:
@@ -61319,6 +61345,9 @@
   case DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails:
     result = prime * result + [self.ssoRemoveLogoutUrlDetails hash];
     break;
+  case DBTEAMLOGEventDetailsFreezeTeamFolderDetails:
+    result = prime * result + [self.freezeTeamFolderDetails hash];
+    break;
   case DBTEAMLOGEventDetailsRetrieveFrozenFileDetails:
     result = prime * result + [self.retrieveFrozenFileDetails hash];
     break;
@@ -62870,6 +62899,8 @@
     return [self.ssoRemoveLoginUrlDetails isEqual:anEventDetails.ssoRemoveLoginUrlDetails];
   case DBTEAMLOGEventDetailsSsoRemoveLogoutUrlDetails:
     return [self.ssoRemoveLogoutUrlDetails isEqual:anEventDetails.ssoRemoveLogoutUrlDetails];
+  case DBTEAMLOGEventDetailsFreezeTeamFolderDetails:
+    return [self.freezeTeamFolderDetails isEqual:anEventDetails.freezeTeamFolderDetails];
   case DBTEAMLOGEventDetailsRetrieveFrozenFileDetails:
     return [self.retrieveFrozenFileDetails isEqual:anEventDetails.retrieveFrozenFileDetails];
   case DBTEAMLOGEventDetailsTeamFolderChangeStatusDetails:
@@ -65157,6 +65188,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGSsoRemoveLogoutUrlDetailsSerializer
                                            serialize:valueObj.ssoRemoveLogoutUrlDetails]];
     jsonDict[@".tag"] = @"sso_remove_logout_url_details";
+  } else if ([valueObj isFreezeTeamFolderDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGFreezeTeamFolderDetailsSerializer
+                                           serialize:valueObj.freezeTeamFolderDetails]];
+    jsonDict[@".tag"] = @"freeze_team_folder_details";
   } else if ([valueObj isRetrieveFrozenFileDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGRetrieveFrozenFileDetailsSerializer
                                            serialize:valueObj.retrieveFrozenFileDetails]];
@@ -67877,6 +67912,10 @@
     DBTEAMLOGSsoRemoveLogoutUrlDetails *ssoRemoveLogoutUrlDetails =
         [DBTEAMLOGSsoRemoveLogoutUrlDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc] initWithSsoRemoveLogoutUrlDetails:ssoRemoveLogoutUrlDetails];
+  } else if ([tag isEqualToString:@"freeze_team_folder_details"]) {
+    DBTEAMLOGFreezeTeamFolderDetails *freezeTeamFolderDetails =
+        [DBTEAMLOGFreezeTeamFolderDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithFreezeTeamFolderDetails:freezeTeamFolderDetails];
   } else if ([tag isEqualToString:@"retrieve_frozen_file_details"]) {
     DBTEAMLOGRetrieveFrozenFileDetails *retrieveFrozenFileDetails =
         [DBTEAMLOGRetrieveFrozenFileDetailsSerializer deserialize:valueDict];
@@ -68877,6 +68916,7 @@
 #import "DBTEAMLOGFolderOverviewDescriptionChangedType.h"
 #import "DBTEAMLOGFolderOverviewItemPinnedType.h"
 #import "DBTEAMLOGFolderOverviewItemUnpinnedType.h"
+#import "DBTEAMLOGFreezeTeamFolderType.h"
 #import "DBTEAMLOGGoogleSsoChangePolicyType.h"
 #import "DBTEAMLOGGovernancePolicyAddFolderFailedType.h"
 #import "DBTEAMLOGGovernancePolicyAddFoldersType.h"
@@ -69807,6 +69847,7 @@
 @synthesize ssoRemoveCert = _ssoRemoveCert;
 @synthesize ssoRemoveLoginUrl = _ssoRemoveLoginUrl;
 @synthesize ssoRemoveLogoutUrl = _ssoRemoveLogoutUrl;
+@synthesize freezeTeamFolder = _freezeTeamFolder;
 @synthesize retrieveFrozenFile = _retrieveFrozenFile;
 @synthesize teamFolderChangeStatus = _teamFolderChangeStatus;
 @synthesize teamFolderCreate = _teamFolderCreate;
@@ -74431,6 +74472,15 @@
   if (self) {
     _tag = DBTEAMLOGEventTypeSsoRemoveLogoutUrl;
     _ssoRemoveLogoutUrl = ssoRemoveLogoutUrl;
+  }
+  return self;
+}
+
+- (instancetype)initWithFreezeTeamFolder:(DBTEAMLOGFreezeTeamFolderType *)freezeTeamFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeFreezeTeamFolder;
+    _freezeTeamFolder = freezeTeamFolder;
   }
   return self;
 }
@@ -80126,6 +80176,14 @@
   return _ssoRemoveLogoutUrl;
 }
 
+- (DBTEAMLOGFreezeTeamFolderType *)freezeTeamFolder {
+  if (![self isFreezeTeamFolder]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeFreezeTeamFolder, but was %@.", [self tagName]];
+  }
+  return _freezeTeamFolder;
+}
+
 - (DBTEAMLOGRetrieveFrozenFileType *)retrieveFrozenFile {
   if (![self isRetrieveFrozenFile]) {
     [NSException raise:@"IllegalStateException"
@@ -83548,6 +83606,10 @@
   return _tag == DBTEAMLOGEventTypeSsoRemoveLogoutUrl;
 }
 
+- (BOOL)isFreezeTeamFolder {
+  return _tag == DBTEAMLOGEventTypeFreezeTeamFolder;
+}
+
 - (BOOL)isRetrieveFrozenFile {
   return _tag == DBTEAMLOGEventTypeRetrieveFrozenFile;
 }
@@ -85192,6 +85254,8 @@
     return @"DBTEAMLOGEventTypeSsoRemoveLoginUrl";
   case DBTEAMLOGEventTypeSsoRemoveLogoutUrl:
     return @"DBTEAMLOGEventTypeSsoRemoveLogoutUrl";
+  case DBTEAMLOGEventTypeFreezeTeamFolder:
+    return @"DBTEAMLOGEventTypeFreezeTeamFolder";
   case DBTEAMLOGEventTypeRetrieveFrozenFile:
     return @"DBTEAMLOGEventTypeRetrieveFrozenFile";
   case DBTEAMLOGEventTypeTeamFolderChangeStatus:
@@ -86999,6 +87063,9 @@
   case DBTEAMLOGEventTypeSsoRemoveLogoutUrl:
     result = prime * result + [self.ssoRemoveLogoutUrl hash];
     break;
+  case DBTEAMLOGEventTypeFreezeTeamFolder:
+    result = prime * result + [self.freezeTeamFolder hash];
+    break;
   case DBTEAMLOGEventTypeRetrieveFrozenFile:
     result = prime * result + [self.retrieveFrozenFile hash];
     break;
@@ -88498,6 +88565,8 @@
     return [self.ssoRemoveLoginUrl isEqual:anEventType.ssoRemoveLoginUrl];
   case DBTEAMLOGEventTypeSsoRemoveLogoutUrl:
     return [self.ssoRemoveLogoutUrl isEqual:anEventType.ssoRemoveLogoutUrl];
+  case DBTEAMLOGEventTypeFreezeTeamFolder:
+    return [self.freezeTeamFolder isEqual:anEventType.freezeTeamFolder];
   case DBTEAMLOGEventTypeRetrieveFrozenFile:
     return [self.retrieveFrozenFile isEqual:anEventType.retrieveFrozenFile];
   case DBTEAMLOGEventTypeTeamFolderChangeStatus:
@@ -90655,6 +90724,9 @@
     [jsonDict
         addEntriesFromDictionary:[DBTEAMLOGSsoRemoveLogoutUrlTypeSerializer serialize:valueObj.ssoRemoveLogoutUrl]];
     jsonDict[@".tag"] = @"sso_remove_logout_url";
+  } else if ([valueObj isFreezeTeamFolder]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGFreezeTeamFolderTypeSerializer serialize:valueObj.freezeTeamFolder]];
+    jsonDict[@".tag"] = @"freeze_team_folder";
   } else if ([valueObj isRetrieveFrozenFile]) {
     [jsonDict
         addEntriesFromDictionary:[DBTEAMLOGRetrieveFrozenFileTypeSerializer serialize:valueObj.retrieveFrozenFile]];
@@ -93167,6 +93239,9 @@
     DBTEAMLOGSsoRemoveLogoutUrlType *ssoRemoveLogoutUrl =
         [DBTEAMLOGSsoRemoveLogoutUrlTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithSsoRemoveLogoutUrl:ssoRemoveLogoutUrl];
+  } else if ([tag isEqualToString:@"freeze_team_folder"]) {
+    DBTEAMLOGFreezeTeamFolderType *freezeTeamFolder = [DBTEAMLOGFreezeTeamFolderTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithFreezeTeamFolder:freezeTeamFolder];
   } else if ([tag isEqualToString:@"retrieve_frozen_file"]) {
     DBTEAMLOGRetrieveFrozenFileType *retrieveFrozenFile =
         [DBTEAMLOGRetrieveFrozenFileTypeSerializer deserialize:valueDict];
@@ -97692,6 +97767,14 @@
   return self;
 }
 
+- (instancetype)initWithFreezeTeamFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgFreezeTeamFolder;
+  }
+  return self;
+}
+
 - (instancetype)initWithRetrieveFrozenFile {
   self = [super init];
   if (self) {
@@ -100980,6 +101063,10 @@
   return _tag == DBTEAMLOGEventTypeArgSsoRemoveLogoutUrl;
 }
 
+- (BOOL)isFreezeTeamFolder {
+  return _tag == DBTEAMLOGEventTypeArgFreezeTeamFolder;
+}
+
 - (BOOL)isRetrieveFrozenFile {
   return _tag == DBTEAMLOGEventTypeArgRetrieveFrozenFile;
 }
@@ -102624,6 +102711,8 @@
     return @"DBTEAMLOGEventTypeArgSsoRemoveLoginUrl";
   case DBTEAMLOGEventTypeArgSsoRemoveLogoutUrl:
     return @"DBTEAMLOGEventTypeArgSsoRemoveLogoutUrl";
+  case DBTEAMLOGEventTypeArgFreezeTeamFolder:
+    return @"DBTEAMLOGEventTypeArgFreezeTeamFolder";
   case DBTEAMLOGEventTypeArgRetrieveFrozenFile:
     return @"DBTEAMLOGEventTypeArgRetrieveFrozenFile";
   case DBTEAMLOGEventTypeArgTeamFolderChangeStatus:
@@ -104431,6 +104520,9 @@
   case DBTEAMLOGEventTypeArgSsoRemoveLogoutUrl:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgFreezeTeamFolder:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgRetrieveFrozenFile:
     result = prime * result + [[self tagName] hash];
     break;
@@ -105925,6 +106017,8 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgSsoRemoveLogoutUrl:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgFreezeTeamFolder:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgRetrieveFrozenFile:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgTeamFolderChangeStatus:
@@ -107234,6 +107328,8 @@
     jsonDict[@".tag"] = @"sso_remove_login_url";
   } else if ([valueObj isSsoRemoveLogoutUrl]) {
     jsonDict[@".tag"] = @"sso_remove_logout_url";
+  } else if ([valueObj isFreezeTeamFolder]) {
+    jsonDict[@".tag"] = @"freeze_team_folder";
   } else if ([valueObj isRetrieveFrozenFile]) {
     jsonDict[@".tag"] = @"retrieve_frozen_file";
   } else if ([valueObj isTeamFolderChangeStatus]) {
@@ -108540,6 +108636,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithSsoRemoveLoginUrl];
   } else if ([tag isEqualToString:@"sso_remove_logout_url"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithSsoRemoveLogoutUrl];
+  } else if ([tag isEqualToString:@"freeze_team_folder"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithFreezeTeamFolder];
   } else if ([tag isEqualToString:@"retrieve_frozen_file"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithRetrieveFrozenFile];
   } else if ([tag isEqualToString:@"team_folder_change_status"]) {
@@ -124656,6 +124754,196 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGFolderOverviewItemUnpinnedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGFreezeTeamFolderDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGFreezeTeamFolderDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initDefault {
+
+  self = [super init];
+  if (self) {
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGFreezeTeamFolderDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGFreezeTeamFolderDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGFreezeTeamFolderDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToFreezeTeamFolderDetails:other];
+}
+
+- (BOOL)isEqualToFreezeTeamFolderDetails:(DBTEAMLOGFreezeTeamFolderDetails *)aFreezeTeamFolderDetails {
+  if (self == aFreezeTeamFolderDetails) {
+    return YES;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGFreezeTeamFolderDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGFreezeTeamFolderDetails *)valueObj {
+#pragma unused(valueObj)
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGFreezeTeamFolderDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+#pragma unused(valueDict)
+
+  return [[DBTEAMLOGFreezeTeamFolderDetails alloc] initDefault];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGFreezeTeamFolderType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGFreezeTeamFolderType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGFreezeTeamFolderTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGFreezeTeamFolderTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGFreezeTeamFolderTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToFreezeTeamFolderType:other];
+}
+
+- (BOOL)isEqualToFreezeTeamFolderType:(DBTEAMLOGFreezeTeamFolderType *)aFreezeTeamFolderType {
+  if (self == aFreezeTeamFolderType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aFreezeTeamFolderType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGFreezeTeamFolderTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGFreezeTeamFolderType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGFreezeTeamFolderType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGFreezeTeamFolderType alloc] initWithDescription_:description_];
 }
 
 @end

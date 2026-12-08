@@ -206,6 +206,7 @@
 @class DBTEAMLOGFolderOverviewDescriptionChangedType;
 @class DBTEAMLOGFolderOverviewItemPinnedType;
 @class DBTEAMLOGFolderOverviewItemUnpinnedType;
+@class DBTEAMLOGFreezeTeamFolderType;
 @class DBTEAMLOGGoogleSsoChangePolicyType;
 @class DBTEAMLOGGovernancePolicyAddFolderFailedType;
 @class DBTEAMLOGGovernancePolicyAddFoldersType;
@@ -2145,6 +2146,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (sso) Removed sign-out URL for SSO
   DBTEAMLOGEventTypeSsoRemoveLogoutUrl,
+
+  /// (team_folders) Froze team folder
+  DBTEAMLOGEventTypeFreezeTeamFolder,
 
   /// (team_folders) Retrieved file from frozen folder
   DBTEAMLOGEventTypeRetrieveFrozenFile,
@@ -5058,6 +5062,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// method returns true before accessing, otherwise a runtime exception will be
 /// raised.
 @property (nonatomic, readonly) DBTEAMLOGSsoRemoveLogoutUrlType *ssoRemoveLogoutUrl;
+
+/// (team_folders) Froze team folder @note Ensure the `isFreezeTeamFolder`
+/// method returns true before accessing, otherwise a runtime exception will be
+/// raised.
+@property (nonatomic, readonly) DBTEAMLOGFreezeTeamFolderType *freezeTeamFolder;
 
 /// (team_folders) Retrieved file from frozen folder @note Ensure the
 /// `isRetrieveFrozenFile` method returns true before accessing, otherwise a
@@ -12190,6 +12199,18 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// @return An initialized instance.
 ///
 - (instancetype)initWithSsoRemoveLogoutUrl:(DBTEAMLOGSsoRemoveLogoutUrlType *)ssoRemoveLogoutUrl;
+
+///
+/// Initializes union class with tag state of "freeze_team_folder".
+///
+/// Description of the "freeze_team_folder" tag state: (team_folders) Froze team
+/// folder
+///
+/// @param freezeTeamFolder (team_folders) Froze team folder
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithFreezeTeamFolder:(DBTEAMLOGFreezeTeamFolderType *)freezeTeamFolder;
 
 ///
 /// Initializes union class with tag state of "retrieve_frozen_file".
@@ -20578,6 +20599,18 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "sso_remove_logout_url".
 ///
 - (BOOL)isSsoRemoveLogoutUrl;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "freeze_team_folder".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `freezeTeamFolder` property, otherwise a runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "freeze_team_folder".
+///
+- (BOOL)isFreezeTeamFolder;
 
 ///
 /// Retrieves whether the union's current tag state has value

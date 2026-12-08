@@ -1484,6 +1484,8 @@
 #import "DBTEAMLOGFolderOverviewItemPinnedType.h"
 #import "DBTEAMLOGFolderOverviewItemUnpinnedDetails.h"
 #import "DBTEAMLOGFolderOverviewItemUnpinnedType.h"
+#import "DBTEAMLOGFreezeTeamFolderDetails.h"
+#import "DBTEAMLOGFreezeTeamFolderType.h"
 #import "DBTEAMLOGGeoLocationLogInfo.h"
 #import "DBTEAMLOGGetTeamEventsArg.h"
 #import "DBTEAMLOGGetTeamEventsContinueArg.h"
