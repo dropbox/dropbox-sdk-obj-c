@@ -42806,6 +42806,9 @@
 #import "DBTEAMLOGProtectPolicyScheduledDetails.h"
 #import "DBTEAMLOGProtectPolicyUpdatedDetails.h"
 #import "DBTEAMLOGProtectReportViewDetails.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportDetails.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportFailedDetails.h"
 #import "DBTEAMLOGRansomwareRestoreProcessCompletedDetails.h"
@@ -43360,6 +43363,9 @@
 @synthesize protectPolicyScheduledDetails = _protectPolicyScheduledDetails;
 @synthesize protectPolicyUpdatedDetails = _protectPolicyUpdatedDetails;
 @synthesize protectReportViewDetails = _protectReportViewDetails;
+@synthesize protectTrustedCollaboratorsListCreatedDetails = _protectTrustedCollaboratorsListCreatedDetails;
+@synthesize protectTrustedCollaboratorsListDeletedDetails = _protectTrustedCollaboratorsListDeletedDetails;
+@synthesize protectTrustedCollaboratorsListModifiedDetails = _protectTrustedCollaboratorsListModifiedDetails;
 @synthesize classificationCreateReportDetails = _classificationCreateReportDetails;
 @synthesize classificationCreateReportFailDetails = _classificationCreateReportFailDetails;
 @synthesize emmCreateExceptionsReportDetails = _emmCreateExceptionsReportDetails;
@@ -46573,6 +46579,36 @@
   if (self) {
     _tag = DBTEAMLOGEventDetailsProtectReportViewDetails;
     _protectReportViewDetails = protectReportViewDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListCreatedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *)protectTrustedCollaboratorsListCreatedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails;
+    _protectTrustedCollaboratorsListCreatedDetails = protectTrustedCollaboratorsListCreatedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListDeletedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *)protectTrustedCollaboratorsListDeletedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails;
+    _protectTrustedCollaboratorsListDeletedDetails = protectTrustedCollaboratorsListDeletedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListModifiedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *)protectTrustedCollaboratorsListModifiedDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails;
+    _protectTrustedCollaboratorsListModifiedDetails = protectTrustedCollaboratorsListModifiedDetails;
   }
   return self;
 }
@@ -52673,6 +52709,36 @@
   return _protectReportViewDetails;
 }
 
+- (DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *)protectTrustedCollaboratorsListCreatedDetails {
+  if (![self isProtectTrustedCollaboratorsListCreatedDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails, but was %@.",
+               [self tagName]];
+  }
+  return _protectTrustedCollaboratorsListCreatedDetails;
+}
+
+- (DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *)protectTrustedCollaboratorsListDeletedDetails {
+  if (![self isProtectTrustedCollaboratorsListDeletedDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails, but was %@.",
+               [self tagName]];
+  }
+  return _protectTrustedCollaboratorsListDeletedDetails;
+}
+
+- (DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *)protectTrustedCollaboratorsListModifiedDetails {
+  if (![self isProtectTrustedCollaboratorsListModifiedDetails]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails, "
+                       @"but was %@.",
+                       [self tagName]];
+  }
+  return _protectTrustedCollaboratorsListModifiedDetails;
+}
+
 - (DBTEAMLOGClassificationCreateReportDetails *)classificationCreateReportDetails {
   if (![self isClassificationCreateReportDetails]) {
     [NSException raise:@"IllegalStateException"
@@ -57080,6 +57146,18 @@
   return _tag == DBTEAMLOGEventDetailsProtectReportViewDetails;
 }
 
+- (BOOL)isProtectTrustedCollaboratorsListCreatedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails;
+}
+
+- (BOOL)isProtectTrustedCollaboratorsListDeletedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails;
+}
+
+- (BOOL)isProtectTrustedCollaboratorsListModifiedDetails {
+  return _tag == DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails;
+}
+
 - (BOOL)isClassificationCreateReportDetails {
   return _tag == DBTEAMLOGEventDetailsClassificationCreateReportDetails;
 }
@@ -59074,6 +59152,12 @@
     return @"DBTEAMLOGEventDetailsProtectPolicyUpdatedDetails";
   case DBTEAMLOGEventDetailsProtectReportViewDetails:
     return @"DBTEAMLOGEventDetailsProtectReportViewDetails";
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails:
+    return @"DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails";
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails:
+    return @"DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails";
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails:
+    return @"DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails";
   case DBTEAMLOGEventDetailsClassificationCreateReportDetails:
     return @"DBTEAMLOGEventDetailsClassificationCreateReportDetails";
   case DBTEAMLOGEventDetailsClassificationCreateReportFailDetails:
@@ -60697,6 +60781,15 @@
     break;
   case DBTEAMLOGEventDetailsProtectReportViewDetails:
     result = prime * result + [self.protectReportViewDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails:
+    result = prime * result + [self.protectTrustedCollaboratorsListCreatedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails:
+    result = prime * result + [self.protectTrustedCollaboratorsListDeletedDetails hash];
+    break;
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails:
+    result = prime * result + [self.protectTrustedCollaboratorsListModifiedDetails hash];
     break;
   case DBTEAMLOGEventDetailsClassificationCreateReportDetails:
     result = prime * result + [self.classificationCreateReportDetails hash];
@@ -62396,6 +62489,15 @@
     return [self.protectPolicyUpdatedDetails isEqual:anEventDetails.protectPolicyUpdatedDetails];
   case DBTEAMLOGEventDetailsProtectReportViewDetails:
     return [self.protectReportViewDetails isEqual:anEventDetails.protectReportViewDetails];
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListCreatedDetails:
+    return [self.protectTrustedCollaboratorsListCreatedDetails
+        isEqual:anEventDetails.protectTrustedCollaboratorsListCreatedDetails];
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListDeletedDetails:
+    return [self.protectTrustedCollaboratorsListDeletedDetails
+        isEqual:anEventDetails.protectTrustedCollaboratorsListDeletedDetails];
+  case DBTEAMLOGEventDetailsProtectTrustedCollaboratorsListModifiedDetails:
+    return [self.protectTrustedCollaboratorsListModifiedDetails
+        isEqual:anEventDetails.protectTrustedCollaboratorsListModifiedDetails];
   case DBTEAMLOGEventDetailsClassificationCreateReportDetails:
     return [self.classificationCreateReportDetails isEqual:anEventDetails.classificationCreateReportDetails];
   case DBTEAMLOGEventDetailsClassificationCreateReportFailDetails:
@@ -64348,6 +64450,18 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectReportViewDetailsSerializer
                                            serialize:valueObj.protectReportViewDetails]];
     jsonDict[@".tag"] = @"protect_report_view_details";
+  } else if ([valueObj isProtectTrustedCollaboratorsListCreatedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetailsSerializer
+                                           serialize:valueObj.protectTrustedCollaboratorsListCreatedDetails]];
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_created_details";
+  } else if ([valueObj isProtectTrustedCollaboratorsListDeletedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetailsSerializer
+                                           serialize:valueObj.protectTrustedCollaboratorsListDeletedDetails]];
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_deleted_details";
+  } else if ([valueObj isProtectTrustedCollaboratorsListModifiedDetails]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetailsSerializer
+                                           serialize:valueObj.protectTrustedCollaboratorsListModifiedDetails]];
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_modified_details";
   } else if ([valueObj isClassificationCreateReportDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGClassificationCreateReportDetailsSerializer
                                            serialize:valueObj.classificationCreateReportDetails]];
@@ -66989,6 +67103,21 @@
     DBTEAMLOGProtectReportViewDetails *protectReportViewDetails =
         [DBTEAMLOGProtectReportViewDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc] initWithProtectReportViewDetails:protectReportViewDetails];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_created_details"]) {
+    DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *protectTrustedCollaboratorsListCreatedDetails =
+        [DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithProtectTrustedCollaboratorsListCreatedDetails:protectTrustedCollaboratorsListCreatedDetails];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_deleted_details"]) {
+    DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *protectTrustedCollaboratorsListDeletedDetails =
+        [DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithProtectTrustedCollaboratorsListDeletedDetails:protectTrustedCollaboratorsListDeletedDetails];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_modified_details"]) {
+    DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *protectTrustedCollaboratorsListModifiedDetails =
+        [DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc]
+        initWithProtectTrustedCollaboratorsListModifiedDetails:protectTrustedCollaboratorsListModifiedDetails];
   } else if ([tag isEqualToString:@"classification_create_report_details"]) {
     DBTEAMLOGClassificationCreateReportDetails *classificationCreateReportDetails =
         [DBTEAMLOGClassificationCreateReportDetailsSerializer deserialize:valueDict];
@@ -68942,6 +69071,9 @@
 #import "DBTEAMLOGProtectPolicyScheduledType.h"
 #import "DBTEAMLOGProtectPolicyUpdatedType.h"
 #import "DBTEAMLOGProtectReportViewType.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListCreatedType.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListDeletedType.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListModifiedType.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportFailedType.h"
 #import "DBTEAMLOGRansomwareAlertCreateReportType.h"
 #import "DBTEAMLOGRansomwareRestoreProcessCompletedType.h"
@@ -69496,6 +69628,9 @@
 @synthesize protectPolicyScheduled = _protectPolicyScheduled;
 @synthesize protectPolicyUpdated = _protectPolicyUpdated;
 @synthesize protectReportView = _protectReportView;
+@synthesize protectTrustedCollaboratorsListCreated = _protectTrustedCollaboratorsListCreated;
+@synthesize protectTrustedCollaboratorsListDeleted = _protectTrustedCollaboratorsListDeleted;
+@synthesize protectTrustedCollaboratorsListModified = _protectTrustedCollaboratorsListModified;
 @synthesize classificationCreateReport = _classificationCreateReport;
 @synthesize classificationCreateReportFail = _classificationCreateReportFail;
 @synthesize emmCreateExceptionsReport = _emmCreateExceptionsReport;
@@ -72611,6 +72746,36 @@
   if (self) {
     _tag = DBTEAMLOGEventTypeProtectReportView;
     _protectReportView = protectReportView;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListCreated:
+    (DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *)protectTrustedCollaboratorsListCreated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated;
+    _protectTrustedCollaboratorsListCreated = protectTrustedCollaboratorsListCreated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListDeleted:
+    (DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *)protectTrustedCollaboratorsListDeleted {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted;
+    _protectTrustedCollaboratorsListDeleted = protectTrustedCollaboratorsListDeleted;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListModified:
+    (DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *)protectTrustedCollaboratorsListModified {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified;
+    _protectTrustedCollaboratorsListModified = protectTrustedCollaboratorsListModified;
   }
   return self;
 }
@@ -78438,6 +78603,33 @@
   return _protectReportView;
 }
 
+- (DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *)protectTrustedCollaboratorsListCreated {
+  if (![self isProtectTrustedCollaboratorsListCreated]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated, but was %@.",
+                       [self tagName]];
+  }
+  return _protectTrustedCollaboratorsListCreated;
+}
+
+- (DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *)protectTrustedCollaboratorsListDeleted {
+  if (![self isProtectTrustedCollaboratorsListDeleted]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted, but was %@.",
+                       [self tagName]];
+  }
+  return _protectTrustedCollaboratorsListDeleted;
+}
+
+- (DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *)protectTrustedCollaboratorsListModified {
+  if (![self isProtectTrustedCollaboratorsListModified]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified, but was %@.",
+                       [self tagName]];
+  }
+  return _protectTrustedCollaboratorsListModified;
+}
+
 - (DBTEAMLOGClassificationCreateReportType *)classificationCreateReport {
   if (![self isClassificationCreateReport]) {
     [NSException
@@ -82640,6 +82832,18 @@
   return _tag == DBTEAMLOGEventTypeProtectReportView;
 }
 
+- (BOOL)isProtectTrustedCollaboratorsListCreated {
+  return _tag == DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated;
+}
+
+- (BOOL)isProtectTrustedCollaboratorsListDeleted {
+  return _tag == DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted;
+}
+
+- (BOOL)isProtectTrustedCollaboratorsListModified {
+  return _tag == DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified;
+}
+
 - (BOOL)isClassificationCreateReport {
   return _tag == DBTEAMLOGEventTypeClassificationCreateReport;
 }
@@ -84630,6 +84834,12 @@
     return @"DBTEAMLOGEventTypeProtectPolicyUpdated";
   case DBTEAMLOGEventTypeProtectReportView:
     return @"DBTEAMLOGEventTypeProtectReportView";
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated:
+    return @"DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated";
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted:
+    return @"DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted";
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified:
+    return @"DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified";
   case DBTEAMLOGEventTypeClassificationCreateReport:
     return @"DBTEAMLOGEventTypeClassificationCreateReport";
   case DBTEAMLOGEventTypeClassificationCreateReportFail:
@@ -86251,6 +86461,15 @@
     break;
   case DBTEAMLOGEventTypeProtectReportView:
     result = prime * result + [self.protectReportView hash];
+    break;
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated:
+    result = prime * result + [self.protectTrustedCollaboratorsListCreated hash];
+    break;
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted:
+    result = prime * result + [self.protectTrustedCollaboratorsListDeleted hash];
+    break;
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified:
+    result = prime * result + [self.protectTrustedCollaboratorsListModified hash];
     break;
   case DBTEAMLOGEventTypeClassificationCreateReport:
     result = prime * result + [self.classificationCreateReport hash];
@@ -87918,6 +88137,12 @@
     return [self.protectPolicyUpdated isEqual:anEventType.protectPolicyUpdated];
   case DBTEAMLOGEventTypeProtectReportView:
     return [self.protectReportView isEqual:anEventType.protectReportView];
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListCreated:
+    return [self.protectTrustedCollaboratorsListCreated isEqual:anEventType.protectTrustedCollaboratorsListCreated];
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListDeleted:
+    return [self.protectTrustedCollaboratorsListDeleted isEqual:anEventType.protectTrustedCollaboratorsListDeleted];
+  case DBTEAMLOGEventTypeProtectTrustedCollaboratorsListModified:
+    return [self.protectTrustedCollaboratorsListModified isEqual:anEventType.protectTrustedCollaboratorsListModified];
   case DBTEAMLOGEventTypeClassificationCreateReport:
     return [self.classificationCreateReport isEqual:anEventType.classificationCreateReport];
   case DBTEAMLOGEventTypeClassificationCreateReportFail:
@@ -89759,6 +89984,18 @@
   } else if ([valueObj isProtectReportView]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectReportViewTypeSerializer serialize:valueObj.protectReportView]];
     jsonDict[@".tag"] = @"protect_report_view";
+  } else if ([valueObj isProtectTrustedCollaboratorsListCreated]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectTrustedCollaboratorsListCreatedTypeSerializer
+                                           serialize:valueObj.protectTrustedCollaboratorsListCreated]];
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_created";
+  } else if ([valueObj isProtectTrustedCollaboratorsListDeleted]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectTrustedCollaboratorsListDeletedTypeSerializer
+                                           serialize:valueObj.protectTrustedCollaboratorsListDeleted]];
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_deleted";
+  } else if ([valueObj isProtectTrustedCollaboratorsListModified]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGProtectTrustedCollaboratorsListModifiedTypeSerializer
+                                           serialize:valueObj.protectTrustedCollaboratorsListModified]];
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_modified";
   } else if ([valueObj isClassificationCreateReport]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGClassificationCreateReportTypeSerializer
                                            serialize:valueObj.classificationCreateReport]];
@@ -92236,6 +92473,21 @@
     DBTEAMLOGProtectReportViewType *protectReportView =
         [DBTEAMLOGProtectReportViewTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithProtectReportView:protectReportView];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_created"]) {
+    DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *protectTrustedCollaboratorsListCreated =
+        [DBTEAMLOGProtectTrustedCollaboratorsListCreatedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc]
+        initWithProtectTrustedCollaboratorsListCreated:protectTrustedCollaboratorsListCreated];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_deleted"]) {
+    DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *protectTrustedCollaboratorsListDeleted =
+        [DBTEAMLOGProtectTrustedCollaboratorsListDeletedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc]
+        initWithProtectTrustedCollaboratorsListDeleted:protectTrustedCollaboratorsListDeleted];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_modified"]) {
+    DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *protectTrustedCollaboratorsListModified =
+        [DBTEAMLOGProtectTrustedCollaboratorsListModifiedTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc]
+        initWithProtectTrustedCollaboratorsListModified:protectTrustedCollaboratorsListModified];
   } else if ([tag isEqualToString:@"classification_create_report"]) {
     DBTEAMLOGClassificationCreateReportType *classificationCreateReport =
         [DBTEAMLOGClassificationCreateReportTypeSerializer deserialize:valueDict];
@@ -96004,6 +96256,30 @@
   self = [super init];
   if (self) {
     _tag = DBTEAMLOGEventTypeArgProtectReportView;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListCreated {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListDeleted {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted;
+  }
+  return self;
+}
+
+- (instancetype)initWithProtectTrustedCollaboratorsListModified {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified;
   }
   return self;
 }
@@ -99988,6 +100264,18 @@
   return _tag == DBTEAMLOGEventTypeArgProtectReportView;
 }
 
+- (BOOL)isProtectTrustedCollaboratorsListCreated {
+  return _tag == DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated;
+}
+
+- (BOOL)isProtectTrustedCollaboratorsListDeleted {
+  return _tag == DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted;
+}
+
+- (BOOL)isProtectTrustedCollaboratorsListModified {
+  return _tag == DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified;
+}
+
 - (BOOL)isClassificationCreateReport {
   return _tag == DBTEAMLOGEventTypeArgClassificationCreateReport;
 }
@@ -101978,6 +102266,12 @@
     return @"DBTEAMLOGEventTypeArgProtectPolicyUpdated";
   case DBTEAMLOGEventTypeArgProtectReportView:
     return @"DBTEAMLOGEventTypeArgProtectReportView";
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated:
+    return @"DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated";
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted:
+    return @"DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted";
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified:
+    return @"DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified";
   case DBTEAMLOGEventTypeArgClassificationCreateReport:
     return @"DBTEAMLOGEventTypeArgClassificationCreateReport";
   case DBTEAMLOGEventTypeArgClassificationCreateReportFail:
@@ -103598,6 +103892,15 @@
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgProtectReportView:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted:
+    result = prime * result + [[self tagName] hash];
+    break;
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified:
     result = prime * result + [[self tagName] hash];
     break;
   case DBTEAMLOGEventTypeArgClassificationCreateReport:
@@ -105264,6 +105567,12 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgProtectReportView:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListCreated:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListDeleted:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgProtectTrustedCollaboratorsListModified:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgClassificationCreateReport:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgClassificationCreateReportFail:
@@ -106567,6 +106876,12 @@
     jsonDict[@".tag"] = @"protect_policy_updated";
   } else if ([valueObj isProtectReportView]) {
     jsonDict[@".tag"] = @"protect_report_view";
+  } else if ([valueObj isProtectTrustedCollaboratorsListCreated]) {
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_created";
+  } else if ([valueObj isProtectTrustedCollaboratorsListDeleted]) {
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_deleted";
+  } else if ([valueObj isProtectTrustedCollaboratorsListModified]) {
+    jsonDict[@".tag"] = @"protect_trusted_collaborators_list_modified";
   } else if ([valueObj isClassificationCreateReport]) {
     jsonDict[@".tag"] = @"classification_create_report";
   } else if ([valueObj isClassificationCreateReportFail]) {
@@ -107867,6 +108182,12 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithProtectPolicyUpdated];
   } else if ([tag isEqualToString:@"protect_report_view"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithProtectReportView];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_created"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectTrustedCollaboratorsListCreated];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_deleted"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectTrustedCollaboratorsListDeleted];
+  } else if ([tag isEqualToString:@"protect_trusted_collaborators_list_modified"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithProtectTrustedCollaboratorsListModified];
   } else if ([tag isEqualToString:@"classification_create_report"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithClassificationCreateReport];
   } else if ([tag isEqualToString:@"classification_create_report_fail"]) {
@@ -179246,6 +179567,1023 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGProtectReportViewType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithTrustedCollaboratorsListId:(NSString *)trustedCollaboratorsListId
+                                              name:(NSString *)name
+                                      domainsAdded:(NSArray<NSString *> *)domainsAdded
+                                       emailsAdded:(NSArray<NSString *> *)emailsAdded
+                                         appsAdded:(NSArray<NSString *> *)appsAdded {
+  [DBStoneValidators nonnullValidator:nil](trustedCollaboratorsListId);
+  [DBStoneValidators nonnullValidator:nil](name);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](domainsAdded);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators
+                         arrayValidator:nil
+                               maxItems:nil
+                          itemValidator:[DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:nil
+                                                                                                     maxLength:@(255)
+                                                                                                       pattern:nil]]]](
+      emailsAdded);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](appsAdded);
+
+  self = [super init];
+  if (self) {
+    _trustedCollaboratorsListId = trustedCollaboratorsListId;
+    _name = name;
+    _domainsAdded = domainsAdded;
+    _emailsAdded = emailsAdded;
+    _appsAdded = appsAdded;
+  }
+  return self;
+}
+
+- (instancetype)initWithTrustedCollaboratorsListId:(NSString *)trustedCollaboratorsListId name:(NSString *)name {
+  return [self initWithTrustedCollaboratorsListId:trustedCollaboratorsListId
+                                             name:name
+                                     domainsAdded:nil
+                                      emailsAdded:nil
+                                        appsAdded:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.trustedCollaboratorsListId hash];
+  result = prime * result + [self.name hash];
+  if (self.domainsAdded != nil) {
+    result = prime * result + [self.domainsAdded hash];
+  }
+  if (self.emailsAdded != nil) {
+    result = prime * result + [self.emailsAdded hash];
+  }
+  if (self.appsAdded != nil) {
+    result = prime * result + [self.appsAdded hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectTrustedCollaboratorsListCreatedDetails:other];
+}
+
+- (BOOL)isEqualToProtectTrustedCollaboratorsListCreatedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *)aProtectTrustedCollaboratorsListCreatedDetails {
+  if (self == aProtectTrustedCollaboratorsListCreatedDetails) {
+    return YES;
+  }
+  if (![self.trustedCollaboratorsListId
+          isEqual:aProtectTrustedCollaboratorsListCreatedDetails.trustedCollaboratorsListId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectTrustedCollaboratorsListCreatedDetails.name]) {
+    return NO;
+  }
+  if (self.domainsAdded) {
+    if (![self.domainsAdded isEqual:aProtectTrustedCollaboratorsListCreatedDetails.domainsAdded]) {
+      return NO;
+    }
+  }
+  if (self.emailsAdded) {
+    if (![self.emailsAdded isEqual:aProtectTrustedCollaboratorsListCreatedDetails.emailsAdded]) {
+      return NO;
+    }
+  }
+  if (self.appsAdded) {
+    if (![self.appsAdded isEqual:aProtectTrustedCollaboratorsListCreatedDetails.appsAdded]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"trusted_collaborators_list_id"] = valueObj.trustedCollaboratorsListId;
+  jsonDict[@"name"] = valueObj.name;
+  if (valueObj.domainsAdded) {
+    jsonDict[@"domains_added"] = [DBArraySerializer serialize:valueObj.domainsAdded
+                                                    withBlock:^id(id elem0) {
+                                                      return elem0;
+                                                    }];
+  }
+  if (valueObj.emailsAdded) {
+    jsonDict[@"emails_added"] = [DBArraySerializer serialize:valueObj.emailsAdded
+                                                   withBlock:^id(id elem0) {
+                                                     return elem0;
+                                                   }];
+  }
+  if (valueObj.appsAdded) {
+    jsonDict[@"apps_added"] = [DBArraySerializer serialize:valueObj.appsAdded
+                                                 withBlock:^id(id elem0) {
+                                                   return elem0;
+                                                 }];
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *trustedCollaboratorsListId = valueDict[@"trusted_collaborators_list_id"];
+  NSString *name = valueDict[@"name"];
+  NSArray<NSString *> *domainsAdded = valueDict[@"domains_added"]
+                                          ? [DBArraySerializer deserialize:valueDict[@"domains_added"]
+                                                                 withBlock:^id(id elem0) {
+                                                                   return elem0;
+                                                                 }]
+                                          : nil;
+  NSArray<NSString *> *emailsAdded = valueDict[@"emails_added"]
+                                         ? [DBArraySerializer deserialize:valueDict[@"emails_added"]
+                                                                withBlock:^id(id elem0) {
+                                                                  return elem0;
+                                                                }]
+                                         : nil;
+  NSArray<NSString *> *appsAdded = valueDict[@"apps_added"] ? [DBArraySerializer deserialize:valueDict[@"apps_added"]
+                                                                                   withBlock:^id(id elem0) {
+                                                                                     return elem0;
+                                                                                   }]
+                                                            : nil;
+
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListCreatedDetails alloc]
+      initWithTrustedCollaboratorsListId:trustedCollaboratorsListId
+                                    name:name
+                            domainsAdded:domainsAdded
+                             emailsAdded:emailsAdded
+                               appsAdded:appsAdded];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListCreatedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListCreatedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListCreatedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListCreatedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListCreatedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectTrustedCollaboratorsListCreatedType:other];
+}
+
+- (BOOL)isEqualToProtectTrustedCollaboratorsListCreatedType:
+    (DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *)aProtectTrustedCollaboratorsListCreatedType {
+  if (self == aProtectTrustedCollaboratorsListCreatedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectTrustedCollaboratorsListCreatedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListCreatedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectTrustedCollaboratorsListCreatedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListCreatedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithTrustedCollaboratorsListId:(NSString *)trustedCollaboratorsListId
+                                              name:(NSString *)name
+                                    domainsRemoved:(NSArray<NSString *> *)domainsRemoved
+                                     emailsRemoved:(NSArray<NSString *> *)emailsRemoved
+                                       appsRemoved:(NSArray<NSString *> *)appsRemoved {
+  [DBStoneValidators nonnullValidator:nil](trustedCollaboratorsListId);
+  [DBStoneValidators nonnullValidator:nil](name);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](domainsRemoved);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators
+                         arrayValidator:nil
+                               maxItems:nil
+                          itemValidator:[DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:nil
+                                                                                                     maxLength:@(255)
+                                                                                                       pattern:nil]]]](
+      emailsRemoved);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](appsRemoved);
+
+  self = [super init];
+  if (self) {
+    _trustedCollaboratorsListId = trustedCollaboratorsListId;
+    _name = name;
+    _domainsRemoved = domainsRemoved;
+    _emailsRemoved = emailsRemoved;
+    _appsRemoved = appsRemoved;
+  }
+  return self;
+}
+
+- (instancetype)initWithTrustedCollaboratorsListId:(NSString *)trustedCollaboratorsListId name:(NSString *)name {
+  return [self initWithTrustedCollaboratorsListId:trustedCollaboratorsListId
+                                             name:name
+                                   domainsRemoved:nil
+                                    emailsRemoved:nil
+                                      appsRemoved:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.trustedCollaboratorsListId hash];
+  result = prime * result + [self.name hash];
+  if (self.domainsRemoved != nil) {
+    result = prime * result + [self.domainsRemoved hash];
+  }
+  if (self.emailsRemoved != nil) {
+    result = prime * result + [self.emailsRemoved hash];
+  }
+  if (self.appsRemoved != nil) {
+    result = prime * result + [self.appsRemoved hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectTrustedCollaboratorsListDeletedDetails:other];
+}
+
+- (BOOL)isEqualToProtectTrustedCollaboratorsListDeletedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *)aProtectTrustedCollaboratorsListDeletedDetails {
+  if (self == aProtectTrustedCollaboratorsListDeletedDetails) {
+    return YES;
+  }
+  if (![self.trustedCollaboratorsListId
+          isEqual:aProtectTrustedCollaboratorsListDeletedDetails.trustedCollaboratorsListId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectTrustedCollaboratorsListDeletedDetails.name]) {
+    return NO;
+  }
+  if (self.domainsRemoved) {
+    if (![self.domainsRemoved isEqual:aProtectTrustedCollaboratorsListDeletedDetails.domainsRemoved]) {
+      return NO;
+    }
+  }
+  if (self.emailsRemoved) {
+    if (![self.emailsRemoved isEqual:aProtectTrustedCollaboratorsListDeletedDetails.emailsRemoved]) {
+      return NO;
+    }
+  }
+  if (self.appsRemoved) {
+    if (![self.appsRemoved isEqual:aProtectTrustedCollaboratorsListDeletedDetails.appsRemoved]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"trusted_collaborators_list_id"] = valueObj.trustedCollaboratorsListId;
+  jsonDict[@"name"] = valueObj.name;
+  if (valueObj.domainsRemoved) {
+    jsonDict[@"domains_removed"] = [DBArraySerializer serialize:valueObj.domainsRemoved
+                                                      withBlock:^id(id elem0) {
+                                                        return elem0;
+                                                      }];
+  }
+  if (valueObj.emailsRemoved) {
+    jsonDict[@"emails_removed"] = [DBArraySerializer serialize:valueObj.emailsRemoved
+                                                     withBlock:^id(id elem0) {
+                                                       return elem0;
+                                                     }];
+  }
+  if (valueObj.appsRemoved) {
+    jsonDict[@"apps_removed"] = [DBArraySerializer serialize:valueObj.appsRemoved
+                                                   withBlock:^id(id elem0) {
+                                                     return elem0;
+                                                   }];
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *trustedCollaboratorsListId = valueDict[@"trusted_collaborators_list_id"];
+  NSString *name = valueDict[@"name"];
+  NSArray<NSString *> *domainsRemoved = valueDict[@"domains_removed"]
+                                            ? [DBArraySerializer deserialize:valueDict[@"domains_removed"]
+                                                                   withBlock:^id(id elem0) {
+                                                                     return elem0;
+                                                                   }]
+                                            : nil;
+  NSArray<NSString *> *emailsRemoved = valueDict[@"emails_removed"]
+                                           ? [DBArraySerializer deserialize:valueDict[@"emails_removed"]
+                                                                  withBlock:^id(id elem0) {
+                                                                    return elem0;
+                                                                  }]
+                                           : nil;
+  NSArray<NSString *> *appsRemoved = valueDict[@"apps_removed"]
+                                         ? [DBArraySerializer deserialize:valueDict[@"apps_removed"]
+                                                                withBlock:^id(id elem0) {
+                                                                  return elem0;
+                                                                }]
+                                         : nil;
+
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListDeletedDetails alloc]
+      initWithTrustedCollaboratorsListId:trustedCollaboratorsListId
+                                    name:name
+                          domainsRemoved:domainsRemoved
+                           emailsRemoved:emailsRemoved
+                             appsRemoved:appsRemoved];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListDeletedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListDeletedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListDeletedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListDeletedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListDeletedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectTrustedCollaboratorsListDeletedType:other];
+}
+
+- (BOOL)isEqualToProtectTrustedCollaboratorsListDeletedType:
+    (DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *)aProtectTrustedCollaboratorsListDeletedType {
+  if (self == aProtectTrustedCollaboratorsListDeletedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectTrustedCollaboratorsListDeletedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListDeletedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectTrustedCollaboratorsListDeletedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListDeletedType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initWithTrustedCollaboratorsListId:(NSString *)trustedCollaboratorsListId
+                                              name:(NSString *)name
+                                      previousName:(NSString *)previousName
+                                      domainsAdded:(NSArray<NSString *> *)domainsAdded
+                                       emailsAdded:(NSArray<NSString *> *)emailsAdded
+                                         appsAdded:(NSArray<NSString *> *)appsAdded
+                                    domainsRemoved:(NSArray<NSString *> *)domainsRemoved
+                                     emailsRemoved:(NSArray<NSString *> *)emailsRemoved
+                                       appsRemoved:(NSArray<NSString *> *)appsRemoved {
+  [DBStoneValidators nonnullValidator:nil](trustedCollaboratorsListId);
+  [DBStoneValidators nonnullValidator:nil](name);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](domainsAdded);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators
+                         arrayValidator:nil
+                               maxItems:nil
+                          itemValidator:[DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:nil
+                                                                                                     maxLength:@(255)
+                                                                                                       pattern:nil]]]](
+      emailsAdded);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](appsAdded);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](domainsRemoved);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators
+                         arrayValidator:nil
+                               maxItems:nil
+                          itemValidator:[DBStoneValidators nonnullValidator:[DBStoneValidators stringValidator:nil
+                                                                                                     maxLength:@(255)
+                                                                                                       pattern:nil]]]](
+      emailsRemoved);
+  [DBStoneValidators
+   nullableValidator:[DBStoneValidators arrayValidator:nil
+                                              maxItems:nil
+                                         itemValidator:[DBStoneValidators nonnullValidator:nil]]](appsRemoved);
+
+  self = [super init];
+  if (self) {
+    _trustedCollaboratorsListId = trustedCollaboratorsListId;
+    _name = name;
+    _previousName = previousName;
+    _domainsAdded = domainsAdded;
+    _emailsAdded = emailsAdded;
+    _appsAdded = appsAdded;
+    _domainsRemoved = domainsRemoved;
+    _emailsRemoved = emailsRemoved;
+    _appsRemoved = appsRemoved;
+  }
+  return self;
+}
+
+- (instancetype)initWithTrustedCollaboratorsListId:(NSString *)trustedCollaboratorsListId name:(NSString *)name {
+  return [self initWithTrustedCollaboratorsListId:trustedCollaboratorsListId
+                                             name:name
+                                     previousName:nil
+                                     domainsAdded:nil
+                                      emailsAdded:nil
+                                        appsAdded:nil
+                                   domainsRemoved:nil
+                                    emailsRemoved:nil
+                                      appsRemoved:nil];
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.trustedCollaboratorsListId hash];
+  result = prime * result + [self.name hash];
+  if (self.previousName != nil) {
+    result = prime * result + [self.previousName hash];
+  }
+  if (self.domainsAdded != nil) {
+    result = prime * result + [self.domainsAdded hash];
+  }
+  if (self.emailsAdded != nil) {
+    result = prime * result + [self.emailsAdded hash];
+  }
+  if (self.appsAdded != nil) {
+    result = prime * result + [self.appsAdded hash];
+  }
+  if (self.domainsRemoved != nil) {
+    result = prime * result + [self.domainsRemoved hash];
+  }
+  if (self.emailsRemoved != nil) {
+    result = prime * result + [self.emailsRemoved hash];
+  }
+  if (self.appsRemoved != nil) {
+    result = prime * result + [self.appsRemoved hash];
+  }
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectTrustedCollaboratorsListModifiedDetails:other];
+}
+
+- (BOOL)isEqualToProtectTrustedCollaboratorsListModifiedDetails:
+    (DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *)aProtectTrustedCollaboratorsListModifiedDetails {
+  if (self == aProtectTrustedCollaboratorsListModifiedDetails) {
+    return YES;
+  }
+  if (![self.trustedCollaboratorsListId
+          isEqual:aProtectTrustedCollaboratorsListModifiedDetails.trustedCollaboratorsListId]) {
+    return NO;
+  }
+  if (![self.name isEqual:aProtectTrustedCollaboratorsListModifiedDetails.name]) {
+    return NO;
+  }
+  if (self.previousName) {
+    if (![self.previousName isEqual:aProtectTrustedCollaboratorsListModifiedDetails.previousName]) {
+      return NO;
+    }
+  }
+  if (self.domainsAdded) {
+    if (![self.domainsAdded isEqual:aProtectTrustedCollaboratorsListModifiedDetails.domainsAdded]) {
+      return NO;
+    }
+  }
+  if (self.emailsAdded) {
+    if (![self.emailsAdded isEqual:aProtectTrustedCollaboratorsListModifiedDetails.emailsAdded]) {
+      return NO;
+    }
+  }
+  if (self.appsAdded) {
+    if (![self.appsAdded isEqual:aProtectTrustedCollaboratorsListModifiedDetails.appsAdded]) {
+      return NO;
+    }
+  }
+  if (self.domainsRemoved) {
+    if (![self.domainsRemoved isEqual:aProtectTrustedCollaboratorsListModifiedDetails.domainsRemoved]) {
+      return NO;
+    }
+  }
+  if (self.emailsRemoved) {
+    if (![self.emailsRemoved isEqual:aProtectTrustedCollaboratorsListModifiedDetails.emailsRemoved]) {
+      return NO;
+    }
+  }
+  if (self.appsRemoved) {
+    if (![self.appsRemoved isEqual:aProtectTrustedCollaboratorsListModifiedDetails.appsRemoved]) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"trusted_collaborators_list_id"] = valueObj.trustedCollaboratorsListId;
+  jsonDict[@"name"] = valueObj.name;
+  if (valueObj.previousName) {
+    jsonDict[@"previous_name"] = valueObj.previousName;
+  }
+  if (valueObj.domainsAdded) {
+    jsonDict[@"domains_added"] = [DBArraySerializer serialize:valueObj.domainsAdded
+                                                    withBlock:^id(id elem0) {
+                                                      return elem0;
+                                                    }];
+  }
+  if (valueObj.emailsAdded) {
+    jsonDict[@"emails_added"] = [DBArraySerializer serialize:valueObj.emailsAdded
+                                                   withBlock:^id(id elem0) {
+                                                     return elem0;
+                                                   }];
+  }
+  if (valueObj.appsAdded) {
+    jsonDict[@"apps_added"] = [DBArraySerializer serialize:valueObj.appsAdded
+                                                 withBlock:^id(id elem0) {
+                                                   return elem0;
+                                                 }];
+  }
+  if (valueObj.domainsRemoved) {
+    jsonDict[@"domains_removed"] = [DBArraySerializer serialize:valueObj.domainsRemoved
+                                                      withBlock:^id(id elem0) {
+                                                        return elem0;
+                                                      }];
+  }
+  if (valueObj.emailsRemoved) {
+    jsonDict[@"emails_removed"] = [DBArraySerializer serialize:valueObj.emailsRemoved
+                                                     withBlock:^id(id elem0) {
+                                                       return elem0;
+                                                     }];
+  }
+  if (valueObj.appsRemoved) {
+    jsonDict[@"apps_removed"] = [DBArraySerializer serialize:valueObj.appsRemoved
+                                                   withBlock:^id(id elem0) {
+                                                     return elem0;
+                                                   }];
+  }
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *trustedCollaboratorsListId = valueDict[@"trusted_collaborators_list_id"];
+  NSString *name = valueDict[@"name"];
+  NSString *previousName = valueDict[@"previous_name"] ?: nil;
+  NSArray<NSString *> *domainsAdded = valueDict[@"domains_added"]
+                                          ? [DBArraySerializer deserialize:valueDict[@"domains_added"]
+                                                                 withBlock:^id(id elem0) {
+                                                                   return elem0;
+                                                                 }]
+                                          : nil;
+  NSArray<NSString *> *emailsAdded = valueDict[@"emails_added"]
+                                         ? [DBArraySerializer deserialize:valueDict[@"emails_added"]
+                                                                withBlock:^id(id elem0) {
+                                                                  return elem0;
+                                                                }]
+                                         : nil;
+  NSArray<NSString *> *appsAdded = valueDict[@"apps_added"] ? [DBArraySerializer deserialize:valueDict[@"apps_added"]
+                                                                                   withBlock:^id(id elem0) {
+                                                                                     return elem0;
+                                                                                   }]
+                                                            : nil;
+  NSArray<NSString *> *domainsRemoved = valueDict[@"domains_removed"]
+                                            ? [DBArraySerializer deserialize:valueDict[@"domains_removed"]
+                                                                   withBlock:^id(id elem0) {
+                                                                     return elem0;
+                                                                   }]
+                                            : nil;
+  NSArray<NSString *> *emailsRemoved = valueDict[@"emails_removed"]
+                                           ? [DBArraySerializer deserialize:valueDict[@"emails_removed"]
+                                                                  withBlock:^id(id elem0) {
+                                                                    return elem0;
+                                                                  }]
+                                           : nil;
+  NSArray<NSString *> *appsRemoved = valueDict[@"apps_removed"]
+                                         ? [DBArraySerializer deserialize:valueDict[@"apps_removed"]
+                                                                withBlock:^id(id elem0) {
+                                                                  return elem0;
+                                                                }]
+                                         : nil;
+
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListModifiedDetails alloc]
+      initWithTrustedCollaboratorsListId:trustedCollaboratorsListId
+                                    name:name
+                            previousName:previousName
+                            domainsAdded:domainsAdded
+                             emailsAdded:emailsAdded
+                               appsAdded:appsAdded
+                          domainsRemoved:domainsRemoved
+                           emailsRemoved:emailsRemoved
+                             appsRemoved:appsRemoved];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGProtectTrustedCollaboratorsListModifiedType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListModifiedType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListModifiedTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGProtectTrustedCollaboratorsListModifiedTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListModifiedTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToProtectTrustedCollaboratorsListModifiedType:other];
+}
+
+- (BOOL)isEqualToProtectTrustedCollaboratorsListModifiedType:
+    (DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *)aProtectTrustedCollaboratorsListModifiedType {
+  if (self == aProtectTrustedCollaboratorsListModifiedType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aProtectTrustedCollaboratorsListModifiedType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGProtectTrustedCollaboratorsListModifiedTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGProtectTrustedCollaboratorsListModifiedType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGProtectTrustedCollaboratorsListModifiedType alloc] initWithDescription_:description_];
 }
 
 @end
