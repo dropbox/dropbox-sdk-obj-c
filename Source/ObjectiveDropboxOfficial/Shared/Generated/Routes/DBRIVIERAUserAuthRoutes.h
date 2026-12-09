@@ -271,12 +271,12 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 /// DEPRECATED: Deprecated: use `extractAsync` with `extract_type` set to `markdown` in `DBRIVIERAExtractType` instead,
 /// which takes the same options. This route will be turned off by December 31, 2026. Asynchronous document-to-markdown
-/// conversion for supported file formats. Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx,
-/// .gsheet, .ods, .pdf. Files in other formats fail with `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. Size
-/// limit: the source file must be at most 50 MB. Larger files fail with `userError` in
-/// `DBRIVIERAMarkdownConversionApiV2Error`. The markdown is not returned by this route. Poll `getMarkdownAsyncCheck`
-/// with the returned async job ID until it reports `complete` in `DBRIVIERAGetMarkdownAsyncCheckResult` or `failed` in
-/// `DBRIVIERAGetMarkdownAsyncCheckResult`.
+/// conversion for supported file formats. Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg,
+/// .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. Files in other formats fail with
+/// `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. Size limit: the source file must be at most 50 MB. Larger
+/// files fail with `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. The markdown is not returned by this route.
+/// Poll `getMarkdownAsyncCheck` with the returned async job ID until it reports `complete` in
+/// `DBRIVIERAGetMarkdownAsyncCheckResult` or `failed` in `DBRIVIERAGetMarkdownAsyncCheckResult`.
 ///
 ///
 /// @return Through the response callback, the caller will receive a `DBASYNCLaunchResultBase` object on success or a
@@ -288,12 +288,12 @@ NS_ASSUME_NONNULL_BEGIN
 ///
 /// DEPRECATED: Deprecated: use `extractAsync` with `extract_type` set to `markdown` in `DBRIVIERAExtractType` instead,
 /// which takes the same options. This route will be turned off by December 31, 2026. Asynchronous document-to-markdown
-/// conversion for supported file formats. Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx,
-/// .gsheet, .ods, .pdf. Files in other formats fail with `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. Size
-/// limit: the source file must be at most 50 MB. Larger files fail with `userError` in
-/// `DBRIVIERAMarkdownConversionApiV2Error`. The markdown is not returned by this route. Poll `getMarkdownAsyncCheck`
-/// with the returned async job ID until it reports `complete` in `DBRIVIERAGetMarkdownAsyncCheckResult` or `failed` in
-/// `DBRIVIERAGetMarkdownAsyncCheckResult`.
+/// conversion for supported file formats. Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg,
+/// .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. Files in other formats fail with
+/// `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. Size limit: the source file must be at most 50 MB. Larger
+/// files fail with `userError` in `DBRIVIERAMarkdownConversionApiV2Error`. The markdown is not returned by this route.
+/// Poll `getMarkdownAsyncCheck` with the returned async job ID until it reports `complete` in
+/// `DBRIVIERAGetMarkdownAsyncCheckResult` or `failed` in `DBRIVIERAGetMarkdownAsyncCheckResult`.
 ///
 /// @param fileIdOrUrl Identifier of the document to convert. Callers must set exactly one of the FileIdOrUrl variants.
 /// The referenced file must be a document in a supported format (see the route description for the list); requests

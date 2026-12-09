@@ -39,8 +39,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// with which the `DBRIVIERAExtractType` union can exist.
 typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAExtractTypeTag) {
   /// Convert a document to markdown, preserving structure such as headings,
-  /// lists, and tables. Supported formats: .binder, .docx, .html, .paper,
-  /// .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. At most 50 MB.
+  /// lists, and tables. Supported formats: .binder, .csv, .docx, .eml, .htm,
+  /// .html, .jpeg, .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx,
+  /// .gsheet, .ods, .pdf, .zip. At most 50 MB.
   DBRIVIERAExtractTypeMarkdown,
 
   /// Extract the plain text of a document. Supported formats: .doc, .docx,
@@ -77,10 +78,11 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAExtractTypeTag) {
 @property (nonatomic, readonly) DBRIVIERAExtractTypeTag tag;
 
 /// Convert a document to markdown, preserving structure such as headings,
-/// lists, and tables. Supported formats: .binder, .docx, .html, .paper,
-/// .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. At most 50 MB. @note Ensure the
-/// `isMarkdown` method returns true before accessing, otherwise a runtime
-/// exception will be raised.
+/// lists, and tables. Supported formats: .binder, .csv, .docx, .eml, .htm,
+/// .html, .jpeg, .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx,
+/// .gsheet, .ods, .pdf, .zip. At most 50 MB. @note Ensure the `isMarkdown`
+/// method returns true before accessing, otherwise a runtime exception will be
+/// raised.
 @property (nonatomic, readonly) DBRIVIERAMarkdownExtractOptions *markdown;
 
 /// Extract the plain text of a document. Supported formats: .doc, .docx, .docm,
@@ -120,12 +122,13 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAExtractTypeTag) {
 ///
 /// Description of the "markdown" tag state: Convert a document to markdown,
 /// preserving structure such as headings, lists, and tables. Supported formats:
-/// .binder, .docx, .html, .paper, .papert, .pptx, .xlsx, .gsheet, .ods, .pdf.
-/// At most 50 MB.
+/// .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg, .paper, .papert, .png,
+/// .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. At most 50 MB.
 ///
 /// @param markdown Convert a document to markdown, preserving structure such as
-/// headings, lists, and tables. Supported formats: .binder, .docx, .html,
-/// .paper, .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. At most 50 MB.
+/// headings, lists, and tables. Supported formats: .binder, .csv, .docx, .eml,
+/// .htm, .html, .jpeg, .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx,
+/// .gsheet, .ods, .pdf, .zip. At most 50 MB.
 ///
 /// @return An initialized instance.
 ///
