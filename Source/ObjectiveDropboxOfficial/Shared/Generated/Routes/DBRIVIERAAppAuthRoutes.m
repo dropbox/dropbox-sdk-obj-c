@@ -111,9 +111,13 @@
   return [self.client requestRpc:route arg:arg];
 }
 
-- (DBRpcTask *)extractAsync:(DBRIVIERAExtractType *)extractType fileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl {
+- (DBRpcTask *)extractAsync:(DBRIVIERAExtractType *)extractType
+                fileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+                urlFileType:(NSString *)urlFileType {
   DBRoute *route = DBRIVIERARouteObjects.DBRIVIERAExtractAsync;
-  DBRIVIERAExtractArgs *arg = [[DBRIVIERAExtractArgs alloc] initWithExtractType:extractType fileIdOrUrl:fileIdOrUrl];
+  DBRIVIERAExtractArgs *arg = [[DBRIVIERAExtractArgs alloc] initWithExtractType:extractType
+                                                                    fileIdOrUrl:fileIdOrUrl
+                                                                    urlFileType:urlFileType];
   return [self.client requestRpc:route arg:arg];
 }
 

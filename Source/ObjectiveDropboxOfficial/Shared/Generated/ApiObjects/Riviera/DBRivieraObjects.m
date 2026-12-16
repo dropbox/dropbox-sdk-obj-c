@@ -2469,19 +2469,21 @@
 #pragma mark - Constructors
 
 - (instancetype)initWithExtractType:(DBRIVIERAExtractType *)extractType
-                        fileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl {
+                        fileIdOrUrl:(DBRIVIERAFileIdOrUrl *)fileIdOrUrl
+                        urlFileType:(NSString *)urlFileType {
   [DBStoneValidators nonnullValidator:nil](extractType);
 
   self = [super init];
   if (self) {
     _fileIdOrUrl = fileIdOrUrl;
     _extractType = extractType;
+    _urlFileType = urlFileType ?: @"";
   }
   return self;
 }
 
 - (instancetype)initWithExtractType:(DBRIVIERAExtractType *)extractType {
-  return [self initWithExtractType:extractType fileIdOrUrl:nil];
+  return [self initWithExtractType:extractType fileIdOrUrl:nil urlFileType:nil];
 }
 
 #pragma mark - Serialization methods
@@ -2518,6 +2520,7 @@
   if (self.fileIdOrUrl != nil) {
     result = prime * result + [self.fileIdOrUrl hash];
   }
+  result = prime * result + [self.urlFileType hash];
 
   return prime * result;
 }
@@ -2546,6 +2549,9 @@
       return NO;
     }
   }
+  if (![self.urlFileType isEqual:anExtractArgs.urlFileType]) {
+    return NO;
+  }
   return YES;
 }
 
@@ -2562,6 +2568,7 @@
   if (valueObj.fileIdOrUrl) {
     jsonDict[@"file_id_or_url"] = [DBRIVIERAFileIdOrUrlSerializer serialize:valueObj.fileIdOrUrl];
   }
+  jsonDict[@"url_file_type"] = valueObj.urlFileType;
 
   return jsonDict;
 }
@@ -2570,8 +2577,9 @@
   DBRIVIERAExtractType *extractType = [DBRIVIERAExtractTypeSerializer deserialize:valueDict[@"extract_type"]];
   DBRIVIERAFileIdOrUrl *fileIdOrUrl =
       valueDict[@"file_id_or_url"] ? [DBRIVIERAFileIdOrUrlSerializer deserialize:valueDict[@"file_id_or_url"]] : nil;
+  NSString *urlFileType = valueDict[@"url_file_type"] ?: @"";
 
-  return [[DBRIVIERAExtractArgs alloc] initWithExtractType:extractType fileIdOrUrl:fileIdOrUrl];
+  return [[DBRIVIERAExtractArgs alloc] initWithExtractType:extractType fileIdOrUrl:fileIdOrUrl urlFileType:urlFileType];
 }
 
 @end

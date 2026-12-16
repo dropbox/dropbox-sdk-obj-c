@@ -41,6 +41,8 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAFileIdOrUrlTag) {
   /// as well. - Other URLs are fetched by Dropbox's servers, so they must be
   /// reachable from the public internet -- not only from the calling
   /// application's network -- and must point at a supported file extension.
+  /// `extract_async` also takes the file type separately, for a URL whose
+  /// path has no extension.
   DBRIVIERAFileIdOrUrlUrl,
 
   /// An absolute Dropbox path, e.g. "/folder/example.pdf".
@@ -67,8 +69,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAFileIdOrUrlTag) {
 /// links with downloads disabled are rejected as well. - Other URLs are fetched
 /// by Dropbox's servers, so they must be reachable from the public internet --
 /// not only from the calling application's network -- and must point at a
-/// supported file extension. @note Ensure the `isUrl` method returns true
-/// before accessing, otherwise a runtime exception will be raised.
+/// supported file extension. `extract_async` also takes the file type
+/// separately, for a URL whose path has no extension. @note Ensure the `isUrl`
+/// method returns true before accessing, otherwise a runtime exception will be
+/// raised.
 @property (nonatomic, readonly, copy) NSString *url;
 
 /// An absolute Dropbox path, e.g. "/folder/example.pdf". @note Ensure the
@@ -103,7 +107,8 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAFileIdOrUrlTag) {
 /// disabled are rejected as well. - Other URLs are fetched by Dropbox's
 /// servers, so they must be reachable from the public internet -- not only from
 /// the calling application's network -- and must point at a supported file
-/// extension.
+/// extension. `extract_async` also takes the file type separately, for a URL
+/// whose path has no extension.
 ///
 /// @param url Either a Dropbox shared link (www.dropbox.com) or an
 /// internet-accessible URL pointing to a supported file. - Dropbox shared links
@@ -114,6 +119,8 @@ typedef NS_CLOSED_ENUM(NSInteger, DBRIVIERAFileIdOrUrlTag) {
 /// well. - Other URLs are fetched by Dropbox's servers, so they must be
 /// reachable from the public internet -- not only from the calling
 /// application's network -- and must point at a supported file extension.
+/// `extract_async` also takes the file type separately, for a URL whose path
+/// has no extension.
 ///
 /// @return An initialized instance.
 ///
