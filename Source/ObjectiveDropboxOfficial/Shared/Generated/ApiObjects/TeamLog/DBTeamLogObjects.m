@@ -43052,6 +43052,7 @@
 #import "DBTEAMLOGTfaRemoveExceptionDetails.h"
 #import "DBTEAMLOGTfaRemoveSecurityKeyDetails.h"
 #import "DBTEAMLOGTfaResetDetails.h"
+#import "DBTEAMLOGThawTeamFolderDetails.h"
 #import "DBTEAMLOGTopLevelContentPolicyChangedDetails.h"
 #import "DBTEAMLOGTwoAccountChangePolicyDetails.h"
 #import "DBTEAMLOGUndoNamingConventionDetails.h"
@@ -43555,6 +43556,7 @@
 @synthesize teamFolderSpaceLimitsChangeNotificationTargetDetails =
     _teamFolderSpaceLimitsChangeNotificationTargetDetails;
 @synthesize teamSelectiveSyncSettingsChangedDetails = _teamSelectiveSyncSettingsChangedDetails;
+@synthesize thawTeamFolderDetails = _thawTeamFolderDetails;
 @synthesize accountCaptureChangePolicyDetails = _accountCaptureChangePolicyDetails;
 @synthesize adminEmailRemindersChangedDetails = _adminEmailRemindersChangedDetails;
 @synthesize aiThirdPartySharingDropboxBasePolicyChangedDetails = _aiThirdPartySharingDropboxBasePolicyChangedDetails;
@@ -48420,6 +48422,15 @@
   if (self) {
     _tag = DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails;
     _teamSelectiveSyncSettingsChangedDetails = teamSelectiveSyncSettingsChangedDetails;
+  }
+  return self;
+}
+
+- (instancetype)initWithThawTeamFolderDetails:(DBTEAMLOGThawTeamFolderDetails *)thawTeamFolderDetails {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventDetailsThawTeamFolderDetails;
+    _thawTeamFolderDetails = thawTeamFolderDetails;
   }
   return self;
 }
@@ -54455,6 +54466,15 @@
   return _teamSelectiveSyncSettingsChangedDetails;
 }
 
+- (DBTEAMLOGThawTeamFolderDetails *)thawTeamFolderDetails {
+  if (![self isThawTeamFolderDetails]) {
+    [NSException
+         raise:@"IllegalStateException"
+        format:@"Invalid tag: required DBTEAMLOGEventDetailsThawTeamFolderDetails, but was %@.", [self tagName]];
+  }
+  return _thawTeamFolderDetails;
+}
+
 - (DBTEAMLOGAccountCaptureChangePolicyDetails *)accountCaptureChangePolicyDetails {
   if (![self isAccountCaptureChangePolicyDetails]) {
     [NSException raise:@"IllegalStateException"
@@ -57926,6 +57946,10 @@
   return _tag == DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails;
 }
 
+- (BOOL)isThawTeamFolderDetails {
+  return _tag == DBTEAMLOGEventDetailsThawTeamFolderDetails;
+}
+
 - (BOOL)isAccountCaptureChangePolicyDetails {
   return _tag == DBTEAMLOGEventDetailsAccountCaptureChangePolicyDetails;
 }
@@ -59556,6 +59580,8 @@
     return @"DBTEAMLOGEventDetailsTeamFolderSpaceLimitsChangeNotificationTargetDetails";
   case DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails:
     return @"DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails";
+  case DBTEAMLOGEventDetailsThawTeamFolderDetails:
+    return @"DBTEAMLOGEventDetailsThawTeamFolderDetails";
   case DBTEAMLOGEventDetailsAccountCaptureChangePolicyDetails:
     return @"DBTEAMLOGEventDetailsAccountCaptureChangePolicyDetails";
   case DBTEAMLOGEventDetailsAdminEmailRemindersChangedDetails:
@@ -61378,6 +61404,9 @@
   case DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails:
     result = prime * result + [self.teamSelectiveSyncSettingsChangedDetails hash];
     break;
+  case DBTEAMLOGEventDetailsThawTeamFolderDetails:
+    result = prime * result + [self.thawTeamFolderDetails hash];
+    break;
   case DBTEAMLOGEventDetailsAccountCaptureChangePolicyDetails:
     result = prime * result + [self.accountCaptureChangePolicyDetails hash];
     break;
@@ -62925,6 +62954,8 @@
   case DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails:
     return
         [self.teamSelectiveSyncSettingsChangedDetails isEqual:anEventDetails.teamSelectiveSyncSettingsChangedDetails];
+  case DBTEAMLOGEventDetailsThawTeamFolderDetails:
+    return [self.thawTeamFolderDetails isEqual:anEventDetails.thawTeamFolderDetails];
   case DBTEAMLOGEventDetailsAccountCaptureChangePolicyDetails:
     return [self.accountCaptureChangePolicyDetails isEqual:anEventDetails.accountCaptureChangePolicyDetails];
   case DBTEAMLOGEventDetailsAdminEmailRemindersChangedDetails:
@@ -65232,6 +65263,10 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamSelectiveSyncSettingsChangedDetailsSerializer
                                            serialize:valueObj.teamSelectiveSyncSettingsChangedDetails]];
     jsonDict[@".tag"] = @"team_selective_sync_settings_changed_details";
+  } else if ([valueObj isThawTeamFolderDetails]) {
+    [jsonDict
+        addEntriesFromDictionary:[DBTEAMLOGThawTeamFolderDetailsSerializer serialize:valueObj.thawTeamFolderDetails]];
+    jsonDict[@".tag"] = @"thaw_team_folder_details";
   } else if ([valueObj isAccountCaptureChangePolicyDetails]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGAccountCaptureChangePolicyDetailsSerializer
                                            serialize:valueObj.accountCaptureChangePolicyDetails]];
@@ -67962,6 +67997,10 @@
         [DBTEAMLOGTeamSelectiveSyncSettingsChangedDetailsSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventDetails alloc]
         initWithTeamSelectiveSyncSettingsChangedDetails:teamSelectiveSyncSettingsChangedDetails];
+  } else if ([tag isEqualToString:@"thaw_team_folder_details"]) {
+    DBTEAMLOGThawTeamFolderDetails *thawTeamFolderDetails =
+        [DBTEAMLOGThawTeamFolderDetailsSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventDetails alloc] initWithThawTeamFolderDetails:thawTeamFolderDetails];
   } else if ([tag isEqualToString:@"account_capture_change_policy_details"]) {
     DBTEAMLOGAccountCaptureChangePolicyDetails *accountCaptureChangePolicyDetails =
         [DBTEAMLOGAccountCaptureChangePolicyDetailsSerializer deserialize:valueDict];
@@ -69356,6 +69395,7 @@
 #import "DBTEAMLOGTfaRemoveExceptionType.h"
 #import "DBTEAMLOGTfaRemoveSecurityKeyType.h"
 #import "DBTEAMLOGTfaResetType.h"
+#import "DBTEAMLOGThawTeamFolderType.h"
 #import "DBTEAMLOGTopLevelContentPolicyChangedType.h"
 #import "DBTEAMLOGTwoAccountChangePolicyType.h"
 #import "DBTEAMLOGUndoNamingConventionType.h"
@@ -69858,6 +69898,7 @@
 @synthesize teamFolderSpaceLimitsChangeLimit = _teamFolderSpaceLimitsChangeLimit;
 @synthesize teamFolderSpaceLimitsChangeNotificationTarget = _teamFolderSpaceLimitsChangeNotificationTarget;
 @synthesize teamSelectiveSyncSettingsChanged = _teamSelectiveSyncSettingsChanged;
+@synthesize thawTeamFolder = _thawTeamFolder;
 @synthesize accountCaptureChangePolicy = _accountCaptureChangePolicy;
 @synthesize adminEmailRemindersChanged = _adminEmailRemindersChanged;
 @synthesize aiThirdPartySharingDropboxBasePolicyChanged = _aiThirdPartySharingDropboxBasePolicyChanged;
@@ -74576,6 +74617,15 @@
   if (self) {
     _tag = DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged;
     _teamSelectiveSyncSettingsChanged = teamSelectiveSyncSettingsChanged;
+  }
+  return self;
+}
+
+- (instancetype)initWithThawTeamFolder:(DBTEAMLOGThawTeamFolderType *)thawTeamFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeThawTeamFolder;
+    _thawTeamFolder = thawTeamFolder;
   }
   return self;
 }
@@ -80270,6 +80320,14 @@
   return _teamSelectiveSyncSettingsChanged;
 }
 
+- (DBTEAMLOGThawTeamFolderType *)thawTeamFolder {
+  if (![self isThawTeamFolder]) {
+    [NSException raise:@"IllegalStateException"
+                format:@"Invalid tag: required DBTEAMLOGEventTypeThawTeamFolder, but was %@.", [self tagName]];
+  }
+  return _thawTeamFolder;
+}
+
 - (DBTEAMLOGAccountCaptureChangePolicyType *)accountCaptureChangePolicy {
   if (![self isAccountCaptureChangePolicy]) {
     [NSException
@@ -83650,6 +83708,10 @@
   return _tag == DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged;
 }
 
+- (BOOL)isThawTeamFolder {
+  return _tag == DBTEAMLOGEventTypeThawTeamFolder;
+}
+
 - (BOOL)isAccountCaptureChangePolicy {
   return _tag == DBTEAMLOGEventTypeAccountCaptureChangePolicy;
 }
@@ -85276,6 +85338,8 @@
     return @"DBTEAMLOGEventTypeTeamFolderSpaceLimitsChangeNotificationTarget";
   case DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged:
     return @"DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged";
+  case DBTEAMLOGEventTypeThawTeamFolder:
+    return @"DBTEAMLOGEventTypeThawTeamFolder";
   case DBTEAMLOGEventTypeAccountCaptureChangePolicy:
     return @"DBTEAMLOGEventTypeAccountCaptureChangePolicy";
   case DBTEAMLOGEventTypeAdminEmailRemindersChanged:
@@ -87096,6 +87160,9 @@
   case DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged:
     result = prime * result + [self.teamSelectiveSyncSettingsChanged hash];
     break;
+  case DBTEAMLOGEventTypeThawTeamFolder:
+    result = prime * result + [self.thawTeamFolder hash];
+    break;
   case DBTEAMLOGEventTypeAccountCaptureChangePolicy:
     result = prime * result + [self.accountCaptureChangePolicy hash];
     break;
@@ -88588,6 +88655,8 @@
         isEqual:anEventType.teamFolderSpaceLimitsChangeNotificationTarget];
   case DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged:
     return [self.teamSelectiveSyncSettingsChanged isEqual:anEventType.teamSelectiveSyncSettingsChanged];
+  case DBTEAMLOGEventTypeThawTeamFolder:
+    return [self.thawTeamFolder isEqual:anEventType.thawTeamFolder];
   case DBTEAMLOGEventTypeAccountCaptureChangePolicy:
     return [self.accountCaptureChangePolicy isEqual:anEventType.accountCaptureChangePolicy];
   case DBTEAMLOGEventTypeAdminEmailRemindersChanged:
@@ -90765,6 +90834,9 @@
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGTeamSelectiveSyncSettingsChangedTypeSerializer
                                            serialize:valueObj.teamSelectiveSyncSettingsChanged]];
     jsonDict[@".tag"] = @"team_selective_sync_settings_changed";
+  } else if ([valueObj isThawTeamFolder]) {
+    [jsonDict addEntriesFromDictionary:[DBTEAMLOGThawTeamFolderTypeSerializer serialize:valueObj.thawTeamFolder]];
+    jsonDict[@".tag"] = @"thaw_team_folder";
   } else if ([valueObj isAccountCaptureChangePolicy]) {
     [jsonDict addEntriesFromDictionary:[DBTEAMLOGAccountCaptureChangePolicyTypeSerializer
                                            serialize:valueObj.accountCaptureChangePolicy]];
@@ -93281,6 +93353,9 @@
     DBTEAMLOGTeamSelectiveSyncSettingsChangedType *teamSelectiveSyncSettingsChanged =
         [DBTEAMLOGTeamSelectiveSyncSettingsChangedTypeSerializer deserialize:valueDict];
     return [[DBTEAMLOGEventType alloc] initWithTeamSelectiveSyncSettingsChanged:teamSelectiveSyncSettingsChanged];
+  } else if ([tag isEqualToString:@"thaw_team_folder"]) {
+    DBTEAMLOGThawTeamFolderType *thawTeamFolder = [DBTEAMLOGThawTeamFolderTypeSerializer deserialize:valueDict];
+    return [[DBTEAMLOGEventType alloc] initWithThawTeamFolder:thawTeamFolder];
   } else if ([tag isEqualToString:@"account_capture_change_policy"]) {
     DBTEAMLOGAccountCaptureChangePolicyType *accountCaptureChangePolicy =
         [DBTEAMLOGAccountCaptureChangePolicyTypeSerializer deserialize:valueDict];
@@ -97855,6 +97930,14 @@
   return self;
 }
 
+- (instancetype)initWithThawTeamFolder {
+  self = [super init];
+  if (self) {
+    _tag = DBTEAMLOGEventTypeArgThawTeamFolder;
+  }
+  return self;
+}
+
 - (instancetype)initWithAccountCaptureChangePolicy {
   self = [super init];
   if (self) {
@@ -101107,6 +101190,10 @@
   return _tag == DBTEAMLOGEventTypeArgTeamSelectiveSyncSettingsChanged;
 }
 
+- (BOOL)isThawTeamFolder {
+  return _tag == DBTEAMLOGEventTypeArgThawTeamFolder;
+}
+
 - (BOOL)isAccountCaptureChangePolicy {
   return _tag == DBTEAMLOGEventTypeArgAccountCaptureChangePolicy;
 }
@@ -102733,6 +102820,8 @@
     return @"DBTEAMLOGEventTypeArgTeamFolderSpaceLimitsChangeNotificationTarget";
   case DBTEAMLOGEventTypeArgTeamSelectiveSyncSettingsChanged:
     return @"DBTEAMLOGEventTypeArgTeamSelectiveSyncSettingsChanged";
+  case DBTEAMLOGEventTypeArgThawTeamFolder:
+    return @"DBTEAMLOGEventTypeArgThawTeamFolder";
   case DBTEAMLOGEventTypeArgAccountCaptureChangePolicy:
     return @"DBTEAMLOGEventTypeArgAccountCaptureChangePolicy";
   case DBTEAMLOGEventTypeArgAdminEmailRemindersChanged:
@@ -104553,6 +104642,9 @@
   case DBTEAMLOGEventTypeArgTeamSelectiveSyncSettingsChanged:
     result = prime * result + [[self tagName] hash];
     break;
+  case DBTEAMLOGEventTypeArgThawTeamFolder:
+    result = prime * result + [[self tagName] hash];
+    break;
   case DBTEAMLOGEventTypeArgAccountCaptureChangePolicy:
     result = prime * result + [[self tagName] hash];
     break;
@@ -106039,6 +106131,8 @@
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgTeamSelectiveSyncSettingsChanged:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
+  case DBTEAMLOGEventTypeArgThawTeamFolder:
+    return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgAccountCaptureChangePolicy:
     return [[self tagName] isEqual:[anEventTypeArg tagName]];
   case DBTEAMLOGEventTypeArgAdminEmailRemindersChanged:
@@ -107350,6 +107444,8 @@
     jsonDict[@".tag"] = @"team_folder_space_limits_change_notification_target";
   } else if ([valueObj isTeamSelectiveSyncSettingsChanged]) {
     jsonDict[@".tag"] = @"team_selective_sync_settings_changed";
+  } else if ([valueObj isThawTeamFolder]) {
+    jsonDict[@".tag"] = @"thaw_team_folder";
   } else if ([valueObj isAccountCaptureChangePolicy]) {
     jsonDict[@".tag"] = @"account_capture_change_policy";
   } else if ([valueObj isAdminEmailRemindersChanged]) {
@@ -108658,6 +108754,8 @@
     return [[DBTEAMLOGEventTypeArg alloc] initWithTeamFolderSpaceLimitsChangeNotificationTarget];
   } else if ([tag isEqualToString:@"team_selective_sync_settings_changed"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithTeamSelectiveSyncSettingsChanged];
+  } else if ([tag isEqualToString:@"thaw_team_folder"]) {
+    return [[DBTEAMLOGEventTypeArg alloc] initWithThawTeamFolder];
   } else if ([tag isEqualToString:@"account_capture_change_policy"]) {
     return [[DBTEAMLOGEventTypeArg alloc] initWithAccountCaptureChangePolicy];
   } else if ([tag isEqualToString:@"admin_email_reminders_changed"]) {
@@ -241126,6 +241224,196 @@
   NSString *description_ = valueDict[@"description"];
 
   return [[DBTEAMLOGTfaResetType alloc] initWithDescription_:description_];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGThawTeamFolderDetails.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGThawTeamFolderDetails
+
+#pragma mark - Constructors
+
+- (instancetype)initDefault {
+
+  self = [super init];
+  if (self) {
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGThawTeamFolderDetailsSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGThawTeamFolderDetailsSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGThawTeamFolderDetailsSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToThawTeamFolderDetails:other];
+}
+
+- (BOOL)isEqualToThawTeamFolderDetails:(DBTEAMLOGThawTeamFolderDetails *)aThawTeamFolderDetails {
+  if (self == aThawTeamFolderDetails) {
+    return YES;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGThawTeamFolderDetailsSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGThawTeamFolderDetails *)valueObj {
+#pragma unused(valueObj)
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGThawTeamFolderDetails *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+#pragma unused(valueDict)
+
+  return [[DBTEAMLOGThawTeamFolderDetails alloc] initDefault];
+}
+
+@end
+
+#import "DBStoneSerializers.h"
+#import "DBStoneValidators.h"
+#import "DBTEAMLOGThawTeamFolderType.h"
+
+#pragma mark - API Object
+
+@implementation DBTEAMLOGThawTeamFolderType
+
+#pragma mark - Constructors
+
+- (instancetype)initWithDescription_:(NSString *)description_ {
+  [DBStoneValidators nonnullValidator:nil](description_);
+
+  self = [super init];
+  if (self) {
+    _description_ = description_;
+  }
+  return self;
+}
+
+#pragma mark - Serialization methods
+
++ (nullable NSDictionary<NSString *, id> *)serialize:(id)instance {
+  return [DBTEAMLOGThawTeamFolderTypeSerializer serialize:instance];
+}
+
++ (id)deserialize:(NSDictionary<NSString *, id> *)dict {
+  return [DBTEAMLOGThawTeamFolderTypeSerializer deserialize:dict];
+}
+
+#pragma mark - Debug Description method
+
+- (NSString *)debugDescription {
+  return [[DBTEAMLOGThawTeamFolderTypeSerializer serialize:self] description];
+}
+
+#pragma mark - Copyable method
+
+- (instancetype)copyWithZone:(NSZone *)zone {
+#pragma unused(zone)
+  /// object is immutable
+  return self;
+}
+
+#pragma mark - Hash method
+
+- (NSUInteger)hash {
+  NSUInteger prime = 31;
+  NSUInteger result = 1;
+
+  result = prime * result + [self.description_ hash];
+
+  return prime * result;
+}
+
+#pragma mark - Equality method
+
+- (BOOL)isEqual:(id)other {
+  if (other == self) {
+    return YES;
+  }
+  if (!other || ![other isKindOfClass:[self class]]) {
+    return NO;
+  }
+  return [self isEqualToThawTeamFolderType:other];
+}
+
+- (BOOL)isEqualToThawTeamFolderType:(DBTEAMLOGThawTeamFolderType *)aThawTeamFolderType {
+  if (self == aThawTeamFolderType) {
+    return YES;
+  }
+  if (![self.description_ isEqual:aThawTeamFolderType.description_]) {
+    return NO;
+  }
+  return YES;
+}
+
+@end
+
+#pragma mark - Serializer Object
+
+@implementation DBTEAMLOGThawTeamFolderTypeSerializer
+
++ (NSDictionary<NSString *, id> *)serialize:(DBTEAMLOGThawTeamFolderType *)valueObj {
+  NSMutableDictionary *jsonDict = [[NSMutableDictionary alloc] init];
+
+  jsonDict[@"description"] = valueObj.description_;
+
+  return jsonDict;
+}
+
++ (DBTEAMLOGThawTeamFolderType *)deserialize:(NSDictionary<NSString *, id> *)valueDict {
+  NSString *description_ = valueDict[@"description"];
+
+  return [[DBTEAMLOGThawTeamFolderType alloc] initWithDescription_:description_];
 }
 
 @end

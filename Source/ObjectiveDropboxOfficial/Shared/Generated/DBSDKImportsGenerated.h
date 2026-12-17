@@ -2490,6 +2490,8 @@
 #import "DBTEAMLOGTfaRemoveSecurityKeyType.h"
 #import "DBTEAMLOGTfaResetDetails.h"
 #import "DBTEAMLOGTfaResetType.h"
+#import "DBTEAMLOGThawTeamFolderDetails.h"
+#import "DBTEAMLOGThawTeamFolderType.h"
 #import "DBTEAMLOGTimeUnit.h"
 #import "DBTEAMLOGTopLevelContentPolicy.h"
 #import "DBTEAMLOGTopLevelContentPolicyChangedDetails.h"
