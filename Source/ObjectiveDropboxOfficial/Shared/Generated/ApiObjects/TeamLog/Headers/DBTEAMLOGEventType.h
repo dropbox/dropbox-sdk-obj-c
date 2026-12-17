@@ -646,6 +646,7 @@
 @class DBTEAMLOGTfaRemoveExceptionType;
 @class DBTEAMLOGTfaRemoveSecurityKeyType;
 @class DBTEAMLOGTfaResetType;
+@class DBTEAMLOGThawTeamFolderType;
 @class DBTEAMLOGTopLevelContentPolicyChangedType;
 @class DBTEAMLOGTwoAccountChangePolicyType;
 @class DBTEAMLOGUndoNamingConventionType;
@@ -2179,6 +2180,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 
   /// (team_folders) Changed sync default
   DBTEAMLOGEventTypeTeamSelectiveSyncSettingsChanged,
+
+  /// (team_folders) Thawed team folder
+  DBTEAMLOGEventTypeThawTeamFolder,
 
   /// (team_policies) Changed account capture setting on team domain
   DBTEAMLOGEventTypeAccountCaptureChangePolicy,
@@ -5118,6 +5122,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// `isTeamSelectiveSyncSettingsChanged` method returns true before accessing,
 /// otherwise a runtime exception will be raised.
 @property (nonatomic, readonly) DBTEAMLOGTeamSelectiveSyncSettingsChangedType *teamSelectiveSyncSettingsChanged;
+
+/// (team_folders) Thawed team folder @note Ensure the `isThawTeamFolder` method
+/// returns true before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGThawTeamFolderType *thawTeamFolder;
 
 /// (team_policies) Changed account capture setting on team domain @note Ensure
 /// the `isAccountCaptureChangePolicy` method returns true before accessing,
@@ -12346,6 +12354,18 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 ///
 - (instancetype)initWithTeamSelectiveSyncSettingsChanged:
     (DBTEAMLOGTeamSelectiveSyncSettingsChangedType *)teamSelectiveSyncSettingsChanged;
+
+///
+/// Initializes union class with tag state of "thaw_team_folder".
+///
+/// Description of the "thaw_team_folder" tag state: (team_folders) Thawed team
+/// folder
+///
+/// @param thawTeamFolder (team_folders) Thawed team folder
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithThawTeamFolder:(DBTEAMLOGThawTeamFolderType *)thawTeamFolder;
 
 ///
 /// Initializes union class with tag state of "account_capture_change_policy".
@@ -20738,6 +20758,17 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventTypeTag) {
 /// "team_selective_sync_settings_changed".
 ///
 - (BOOL)isTeamSelectiveSyncSettingsChanged;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "thaw_team_folder".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `thawTeamFolder` property, otherwise a runtime exception will be thrown.
+///
+/// @return Whether the union's current tag state has value "thaw_team_folder".
+///
+- (BOOL)isThawTeamFolder;
 
 ///
 /// Retrieves whether the union's current tag state has value

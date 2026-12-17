@@ -647,6 +647,7 @@
 @class DBTEAMLOGTfaRemoveExceptionDetails;
 @class DBTEAMLOGTfaRemoveSecurityKeyDetails;
 @class DBTEAMLOGTfaResetDetails;
+@class DBTEAMLOGThawTeamFolderDetails;
 @class DBTEAMLOGTopLevelContentPolicyChangedDetails;
 @class DBTEAMLOGTwoAccountChangePolicyDetails;
 @class DBTEAMLOGUndoNamingConventionDetails;
@@ -2136,6 +2137,9 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 
   /// (no description).
   DBTEAMLOGEventDetailsTeamSelectiveSyncSettingsChangedDetails,
+
+  /// (no description).
+  DBTEAMLOGEventDetailsThawTeamFolderDetails,
 
   /// (no description).
   DBTEAMLOGEventDetailsAccountCaptureChangePolicyDetails,
@@ -4858,6 +4862,10 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// accessing, otherwise a runtime exception will be raised.
 @property (nonatomic, readonly)
     DBTEAMLOGTeamSelectiveSyncSettingsChangedDetails *teamSelectiveSyncSettingsChangedDetails;
+
+/// (no description). @note Ensure the `isThawTeamFolderDetails` method returns
+/// true before accessing, otherwise a runtime exception will be raised.
+@property (nonatomic, readonly) DBTEAMLOGThawTeamFolderDetails *thawTeamFolderDetails;
 
 /// (no description). @note Ensure the `isAccountCaptureChangePolicyDetails`
 /// method returns true before accessing, otherwise a runtime exception will be
@@ -10666,6 +10674,15 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 ///
 - (instancetype)initWithTeamSelectiveSyncSettingsChangedDetails:
     (DBTEAMLOGTeamSelectiveSyncSettingsChangedDetails *)teamSelectiveSyncSettingsChangedDetails;
+
+///
+/// Initializes union class with tag state of "thaw_team_folder_details".
+///
+/// @param thawTeamFolderDetails (no description).
+///
+/// @return An initialized instance.
+///
+- (instancetype)initWithThawTeamFolderDetails:(DBTEAMLOGThawTeamFolderDetails *)thawTeamFolderDetails;
 
 ///
 /// Initializes union class with tag state of
@@ -18711,6 +18728,19 @@ typedef NS_CLOSED_ENUM(NSInteger, DBTEAMLOGEventDetailsTag) {
 /// "team_selective_sync_settings_changed_details".
 ///
 - (BOOL)isTeamSelectiveSyncSettingsChangedDetails;
+
+///
+/// Retrieves whether the union's current tag state has value
+/// "thaw_team_folder_details".
+///
+/// @note Call this method and ensure it returns true before accessing the
+/// `thawTeamFolderDetails` property, otherwise a runtime exception will be
+/// thrown.
+///
+/// @return Whether the union's current tag state has value
+/// "thaw_team_folder_details".
+///
+- (BOOL)isThawTeamFolderDetails;
 
 ///
 /// Retrieves whether the union's current tag state has value
